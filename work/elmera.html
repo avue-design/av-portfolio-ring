@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elmera Design System · André Vu</title>
+  <meta name="description" content="Case study: one source of truth for five energy brands. 603 design tokens synced out of Figma into seven composed themes and a Storybook.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%23f5f5f2%22/%3E%3Cpath d=%22M20 6 34 20 20 34 6 20Z M14 26l6-13 6 13M16 22h8%22 fill=%22none%22 stroke=%22%2316140f%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Syne:wght@700&display=swap">
+  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="../shared/nav.css">
+  <link rel="stylesheet" href="dark.css">
+  <link rel="stylesheet" href="hero-loop.css">
+  <script>
+    history.scrollRestoration = 'manual';
+    if (new URLSearchParams(location.search).get('shot')) document.documentElement.classList.add('is-shot');
+    { const f = new URLSearchParams(location.search).get('from'); if (!f || f === 'a') document.documentElement.classList.add('theme-dark', 'has-nav'); }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script type="module" src="case.js"></script>
+  <script type="module" src="hero-loop.js"></script>
+  <script type="module">
+    import { navHTML, wireNav } from '../shared/nav.js';
+    if (document.documentElement.classList.contains('has-nav')) {
+      document.body.insertAdjacentHTML('afterbegin', navHTML({ home: '../index.html', links: [
+        { href: 'index.html?from=a', label: 'Projects', current: true },
+        { href: '../index.html#playground', label: 'Playground' },
+        { href: 'index.html?from=a#profile', label: 'About' },
+        { href: 'mailto:hello@andrevu.studio', label: 'Contact' },
+      ] }));
+      wireNav(document.getElementById('nav'), { delay: 150 });
+    }
+  </script>
+</head>
+<body class="page-case">
+  <a class="skip" href="#tldr">Skip to content</a>
+
+  <a class="case-logo" href="index.html" data-internal aria-label="André Vu, all work" data-mark></a>
+
+  <aside class="case-side" aria-label="Case study navigation">
+    <a class="back" href="index.html" data-internal><span data-chev></span><span>Back</span></a>
+    <nav class="toc" aria-label="On this page">
+      <ol>
+        <li><a href="#tldr" data-toc="tldr">TL;DR</a></li>
+        <li><a href="#background" data-toc="background">Background</a></li>
+        <li><a href="#problem" data-toc="problem">Problem</a></li>
+        <li><a href="#process" data-toc="process">Process</a></li>
+        <li><a href="#final" data-toc="final">Final product</a></li>
+        <li><a href="#impact" data-toc="impact">Impact</a></li>
+        <li><a href="#reflections" data-toc="reflections">Reflections</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <header class="case-bar" aria-label="Case study">
+    <a class="case-bar-logo" href="index.html" data-internal aria-label="André Vu, all work" data-mark></a>
+    <span class="case-bar-title">Elmera Design System</span>
+    <a class="back back-sm" href="index.html" data-internal><span data-chev></span><span>Back</span></a>
+  </header>
+
+  <main class="case" id="main">
+    <figure class="hero-media" data-reveal="hero" aria-label="A token dashboard re-theming itself for five brands, then the five brand ramps fanned out like a swatch deck">
+      <div class="fan" id="fan"></div>
+    </figure>
+
+    <div class="case-intro">
+      <p class="case-client"><span class="client-logo" data-client="elmera"></span>Elmera Group</p>
+      <h1 class="case-title">One Source of Truth</h1>
+      <ul class="tags" aria-label="Project tags">
+        <li class="tag"><i class="dot dot-shipped"></i>Shipped 2026</li>
+        <li class="tag">Design systems</li>
+        <li class="tag">Tokens</li>
+        <li class="tag">Storybook</li>
+      </ul>
+    </div>
+
+    <section class="sec sec-tldr" id="tldr" data-sec="tldr">
+      <h2 class="label">TL;DR</h2>
+      <p>Five energy brands were each keeping their own colours by hand. I built the pipeline that made them one system: <strong>603 design tokens</strong> synced out of Figma, transformed into <strong>seven themes</strong>, and documented in a Storybook where switching brand is a single dropdown. The build now catches colour bugs that used to ship.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Design systems lead</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Scope</dt><dd>Tokens, pipeline, docs</dd></div>
+        <div><dt>Stack</dt><dd>Figma, Style Dictionary, Storybook</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec" id="background" data-sec="background">
+      <p class="label">Background</p>
+      <h2 class="h2">Five brands, one product</h2>
+      <p>Elmera Group runs five consumer energy brands: Fjordkraft, Telinet, Trøndelagkraft, GE and Bedrift. Same products, same flows, and <strong>five different visual identities</strong> living side by side in one codebase.</p>
+    </section>
+
+    <section class="sec" id="problem" data-sec="problem">
+      <p class="label">Problem</p>
+      <h2 class="h2">Five of everything</h2>
+      <p>In practice that meant five sets of colour values kept by hand, drifting apart between Figma and code. A designer's decision reached production only if somebody remembered to retype it. Measured against <a href="https://m3.material.io/styles/color/system/how-the-system-works" target="_blank" rel="noopener">Material 3 tonal palettes</a>, the ramps did not even agree on what a step meant: <strong>GE's 800 and 900 sat 0.4 L* apart</strong>.</p>
+      <figure class="fig fig-black fig-drift" aria-label="Five brand ramps drifting away from their expected lightness steps">
+        <div class="drift" id="drift"></div>
+      </figure>
+
+      <h3 class="sub">Who paid for the drift</h3>
+      <div class="persona">
+        <svg class="persona-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15.5 13.6 4.9a1.8 1.8 0 0 1 2.5 2.5L5.5 18H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.8 6.7l2.5 2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div>
+          <p class="persona-title">Product designers <span class="pill-green">Primary user</span></p>
+          <p>Picked different step numbers per brand to get the same visual weight, because the steps did not mean the same thing across brands.</p>
+        </div>
+      </div>
+      <div class="persona">
+        <svg class="persona-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 2.5 10 7 15M13 5l4.5 5L13 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <p class="persona-title">Front-end developers</p>
+          <p>Retyped hex values from Figma by hand, five times over, and found out about the mistakes in production.</p>
+        </div>
+      </div>
+      <div class="brief">
+        <p class="brief-label">The brief I gave myself</p>
+        <p class="brief-text">Make a change made in Figma arrive in code, in every brand, without anyone retyping a hex value.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="process" data-sec="process">
+      <p class="label">Process</p>
+      <h2 class="h2">Building the missing pipeline</h2>
+
+      <div class="step">
+        <span class="step-n">01</span>
+        <div class="step-body">
+          <h3 class="step-title">Figma as the source of truth</h3>
+          <p>The system starts in one Figma file, Elmera Core. Variables there are extracted to <code>tokens.json</code>, run through Style Dictionary, and emitted as CSS custom properties, typed TypeScript, flat JSON and a shadcn theme.</p>
+          <p>Nothing downstream is edited by hand. If a value is wrong it is wrong in Figma, and it gets <strong>fixed in one place</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-n">02</span>
+        <div class="step-body">
+          <h3 class="step-title">Themes compose, they don't multiply</h3>
+          <div class="opt">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <div><p class="opt-title">A file per brand and mode</p><p>Ten files to keep in step, and every new brand doubles the work.</p></div>
+          </div>
+          <div class="opt">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <div><p class="opt-title">Hand-kept CSS per brand</p><p>The same drift we set out to remove, just moved into code.</p></div>
+          </div>
+          <div class="opt opt-yes">
+            <svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1.8 7.4l4.4 4.4L14.2 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><p class="opt-title">Brand and mode as stacking cascade layers</p><p><code>.brand-telinet.dark</code> stacks two layers. A new brand is one file.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-n">03</span>
+        <div class="step-body">
+          <h3 class="step-title">Docs from Figma descriptions</h3>
+          <p>Variable descriptions written in Figma flow through the pipeline and land as the usage guidance under each swatch in Storybook. <strong>Nobody writes docs twice.</strong> Where a description was never written the docs are blank, and the count is visible: 93 tokens right now.</p>
+          <figure class="fig fig-docs" id="docs" aria-label="A Figma variable description becoming Storybook documentation"></figure>
+        </div>
+      </div>
+
+      <h3 class="sub">The pipeline, end to end</h3>
+      <figure class="fig fig-black fig-pipe" aria-label="Pipeline diagram: Figma variables to tokens.json to Style Dictionary to five outputs">
+        <div class="pipe" id="pipe"></div>
+      </figure>
+    </section>
+
+    <section class="sec" id="final" data-sec="final">
+      <p class="label">Final product</p>
+      <h2 class="h2">Switching brand is a dropdown</h2>
+      <p>Every component is documented in Storybook against the live tokens. Pick a brand, flip the mode, and the whole canvas re-resolves through the same ramps. This one is built in code, so try it.</p>
+      <div class="sb" id="sb"></div>
+      <p class="caption">a working copy of the docs canvas, five brands, light and dark</p>
+
+      <h3 class="h3">The guardrails</h3>
+      <p>Once every brand resolved through the same ramps, drift became measurable instead of anecdotal. Every change runs the same gates, and a token change is reviewed as a picture, not a hex diff.</p>
+      <div class="chain" aria-label="CI pipeline">
+        <span class="ch ch-1">Build</span><i>→</i><span class="ch ch-2">Ramp check</span><i>→</i><span class="ch ch-3">Typecheck</span><i>→</i><span class="ch ch-4">Stories</span><i>→</i><span class="ch ch-5">Chromatic</span>
+      </div>
+      <div class="term" id="term" aria-label="check-ramps terminal output"></div>
+      <p>The check does not fix GE. It stops the drift getting worse silently and gives a number to measure a fix against. CI runs it non-blocking, so <strong>a second failing brand is a real regression</strong> with an alarm on it.</p>
+    </section>
+
+    <section class="sec" id="impact" data-sec="impact">
+      <p class="label">Impact</p>
+      <h2 class="h2">Where it landed</h2>
+      <div class="stats">
+        <div class="stat"><b>603</b><span>Design tokens</span></div>
+        <div class="stat"><b>5</b><span>Brands</span></div>
+        <div class="stat"><b>7</b><span>Composed themes</span></div>
+        <div class="stat"><b>60</b><span>Storybook stories</span></div>
+      </div>
+      <figure class="fig fig-diff" id="diff" aria-label="A visual diff of one token change across five brands"></figure>
+      <p class="caption">a token change, reviewed by looking at it</p>
+      <p>CI runs build, ramp check, typecheck, every story rendered headless, then Chromatic. An automated changelog records what actually moved per brand, and a contributor runbook documents <strong>the three traps</strong> that otherwise cost an afternoon each.</p>
+    </section>
+
+    <section class="sec" id="reflections" data-sec="reflections">
+      <p class="label">Reflections</p>
+      <div class="refl">
+        <div class="refl-head">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h5.2c1 0 1.8.8 1.8 1.8V16c0-.8-.7-1.5-1.5-1.5H3zM17 4.5h-5.2c-1 0-1.8.8-1.8 1.8V16c0-.8.7-1.5 1.5-1.5H17z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <h3>The pipeline was the easy half</h3>
+        </div>
+        <p>What made it stick was writing down the failure modes: the sync that silently succeeds while doing nothing, the export that serves a stale cache, the changelog that eats your entry if you run it twice. A system nobody can safely change is a system that <em>stops being changed</em>.</p>
+      </div>
+      <div class="refl">
+        <div class="refl-head">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.5A6 6 0 1 0 16 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M16.2 3.6v4.2H12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Synced still means somebody ran it</h3>
+        </div>
+        <p>The extraction step still needs a human in the loop. It runs through a Figma desktop bridge rather than an API job, so <em>synced from Figma</em> means someone pressed the button. That is the next thing to fix.</p>
+      </div>
+    </section>
+
+
+    <section class="upnext" aria-label="Up next">
+      <p class="label label-grey">Up next</p>
+      <div class="upnext-grid" id="upnext"></div>
+    </section>
+  </main>
+</body>
+</html>

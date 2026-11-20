@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff5b1f%22/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>André Vu, UX Designer and Technologist</title>
+  <meta name="description" content="Portfolio of André Vu, a UX designer and technologist in Oslo who designs digital products and builds them.">
+  <meta name="theme-color" content="#141414">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Syne:wght@700&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared/landing.css">
+  <style>.gl-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20,20,20,.55), rgba(20,20,20,0) 18%, rgba(20,20,20,0) 82%, rgba(20,20,20,.55)); }
+    :root { --bg: #141414; --backdrop: #141414; --wash: #141414; }</style>
+  <link rel="stylesheet" href="shared/nav.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+</head>
+<body>
+  <h1 class="sr-only">André Vu, UX Designer and Technologist</h1>
+  <div class="gl-stage" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-pill">
+      <a class="nav-brand" href="./" aria-label="André Vu, home">
+        <span class="nav-logo">AV<sup>®</sup></span>
+        <span class="nav-byline">André Vu</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="work/index.html?from=a">Projects</a>
+        <a href="#playground" data-open="field">Playground</a>
+        <a href="#about" data-open="about">About</a>
+        <a href="mailto:hello@andrevu.studio">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+  <nav class="corner corner--bl" aria-label="View">
+    <a href="#featured" data-view="featured" aria-current="page">Featured</a><span class="sep">/</span><a class="is-dim" href="#full" data-view="full">Full</a>
+  </nav>
+  <nav class="corner corner--br" aria-label="Contact"><a href="mailto:hello@andrevu.studio">Email</a></nav>
+  <p class="mintro" aria-hidden="true">I design for calm. <span>UX designer and technologist in Oslo.</span></p>
+  <div class="mcap" aria-hidden="true"><p class="mcap-name"></p><p class="mcap-meta"></p></div>
+
+  <section class="sr-only" aria-label="Selected work"><ul class="sr-list"></ul></section>
+  <div class="pn" hidden></div>
+
+  <script type="module">
+    import { boot } from './shared/landing.js';
+    const ready = () => window.gsap ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
+    await ready();
+    import('./shared/nav.js').then(m => m.wireNav(document.getElementById('nav')));
+    boot({
+      variant: 'a',
+      theme: { name: 'dark', bg: '#141414', grid: '#3a3a3a', gridStrength: 0, gridFade: 0.095, cell: 0.58, fade: '#141414', fadeAmt: 0.5, layout: { shiftYMobile: -0.035, yaw: -0.075 } },
+      repeat: 3,
+      posterTheme: 'dark',
+      full: true,
+      fullHref: 'work/index.html?from=a',
+    });
+  </script>
+</body>
+</html>

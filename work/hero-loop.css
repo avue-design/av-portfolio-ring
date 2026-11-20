@@ -1,0 +1,38 @@
+/* Case hero: a looping two-scene film (token dashboard <-> swatch fan) and the scroll collapse. */
+.hero-media { will-change: transform, clip-path; }
+.hl-scene { position: absolute; inset: 0; transition: opacity .9s cubic-bezier(.4, 0, .2, 1); }
+.hl-scene.is-off { opacity: 0; pointer-events: none; }
+.fan { transition: opacity .9s cubic-bezier(.4, 0, .2, 1), transform 1.2s cubic-bezier(.22, .8, .24, 1); }
+.fan.is-off { opacity: 0; transform: scale(.8); }
+.fan .fan-blade { transition: transform 1.4s cubic-bezier(.65, 0, .35, 1); }
+.fan.is-closed .fan-blade { transform: rotate(calc(var(--a) * .12)); }
+
+/* scene: a live token dashboard on deep ink */
+.hl-switch { background: radial-gradient(120% 90% at 30% 20%, #16211c 0%, #0d1310 60%, #090c0b 100%); color: #dfe7e2; padding: 22px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; font-family: var(--sans); }
+.hl-panel { border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .07); padding: 18px; min-width: 0; display: flex; flex-direction: column; }
+.hl-k { font: 400 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #7f8f87; }
+.hl-brand { display: flex; align-items: center; gap: 9px; margin-top: 14px; font-size: 15px; font-weight: 500; }
+.hl-brand i { width: 11px; height: 11px; border-radius: 50%; background: var(--b5); transition: background .6s; }
+.hl-btns { margin-top: auto; display: grid; gap: 10px; }
+.hl-btn { height: 46px; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 600; transition: background .6s, color .6s, border-color .6s; }
+.hl-btn.p { background: var(--b5); color: var(--on); }
+.hl-btn.s { border: 1.5px solid var(--b4); color: var(--b3); }
+.hl-num { margin-top: 12px; font: 500 64px/1 var(--sans); letter-spacing: -.04em; color: #f1f5f2; font-variant-numeric: tabular-nums; }
+.hl-sub { margin-top: 6px; font-size: 12.5px; color: #8fa097; }
+.hl-ramp { margin-top: auto; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.hl-ramp i { height: 40px; border-radius: 6px; display: block; transition: background .6s; }
+.hl-bar { margin-top: 12px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.hl-bar b { display: block; height: 100%; width: 0; background: var(--b5); transition: background .6s; }
+.hl-check { margin-top: 10px; display: flex; justify-content: space-between; font: 400 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #7f8f87; }
+.hl-check .ok { color: #6fd296; }
+.hl-check .warn { color: #ff9a6e; }
+@media (max-width: 860px) {
+  .hl-switch { padding: 12px; gap: 8px; }
+  .hl-panel { padding: 11px; border-radius: 10px; }
+  .hl-num { font-size: 36px; margin-top: 8px; }
+  .hl-btn { height: 30px; font-size: 11px; }
+  .hl-btns { gap: 6px; }
+  .hl-ramp i { height: 22px; border-radius: 4px; }
+  .hl-brand { font-size: 12px; margin-top: 8px; }
+  .hl-sub, .hl-check { display: none; }
+}

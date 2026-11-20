@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · André Vu</title>
+  <meta name="description" content="Selected work by André Vu, UX Designer and Technologist in Oslo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%23f5f5f2%22/%3E%3Cpath d=%22M20 6 34 20 20 34 6 20Z M14 26l6-13 6 13M16 22h8%22 fill=%22none%22 stroke=%22%2316140f%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Syne:wght@700&display=swap">
+  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="../shared/nav.css">
+  <link rel="stylesheet" href="dark.css">
+  <script>
+    // shot presets render a fixed frame: no scroll restore, no entrance motion
+    history.scrollRestoration = 'manual';
+    if (new URLSearchParams(location.search).get('shot')) document.documentElement.classList.add('is-shot');
+    // coming from direction A (or straight in): A's colours and menu bar
+    { const f = new URLSearchParams(location.search).get('from'); if (!f || f === 'a') document.documentElement.classList.add('theme-dark', 'has-nav'); }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script type="module" src="work.js"></script>
+  <script type="module">
+    import { navHTML, wireNav } from '../shared/nav.js';
+    if (document.documentElement.classList.contains('has-nav')) {
+      document.body.insertAdjacentHTML('afterbegin', navHTML({ home: '../index.html', links: [
+        { href: 'index.html?from=a', label: 'Projects', current: true },
+        { href: '../index.html#playground', label: 'Playground' },
+        { href: '#profile', label: 'About', attrs: 'data-scroll="profile"' },
+        { href: 'mailto:hello@andrevu.studio', label: 'Contact' },
+      ] }));
+      wireNav(document.getElementById('nav'), { delay: 150 });
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#141414');
+      // About scrolls to the profile card
+      document.querySelector('#navLinks a[data-scroll]').addEventListener('click', e => {
+        e.preventDefault(); const t = document.getElementById('profile');
+        scrollTo({ top: t.getBoundingClientRect().top + scrollY - 100, behavior: 'smooth' });
+      });
+    }
+  </script>
+</head>
+<body class="page-work">
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="index.html" data-internal aria-label="André Vu, work">
+      <span class="brand-mark" data-mark></span>
+      <span class="brand-name">André Vu</span>
+    </a>
+    <nav class="top-nav" aria-label="Primary">
+      <a href="index.html" data-internal aria-current="page">Work</a>
+      <a href="#profile" data-scroll="profile">Profile</a>
+      <a href="mailto:hello@andrevu.studio">Email</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1 class="sr-only">Selected work</h1>
+    <section class="cards" id="cards" aria-label="Projects"></section>
+  </main>
+
+  <nav class="dock" aria-label="Sections">
+    <a class="dock-item is-active" href="index.html" data-internal aria-current="page">
+      <span class="dock-icon dock-folder" aria-hidden="true">
+        <svg viewBox="0 0 54 46"><defs><linearGradient id="fd1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8ec5f7"/><stop offset="1" stop-color="#6eb0f0"/></linearGradient><linearGradient id="fd2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b3daff"/><stop offset="1" stop-color="#93c8f8"/></linearGradient></defs><path d="M3 8a4 4 0 0 1 4-4h12.5a4 4 0 0 1 3 1.4L25 8h22a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="url(#fd1)"/><path d="M3 15a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v25a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="url(#fd2)"/><path d="M3 15a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4" fill="none" stroke="#fff" stroke-opacity=".55"/></svg>
+      </span>
+      <span class="dock-label">work</span>
+    </a>
+    <a class="dock-item" id="dock-featured" href="../index.html">
+      <span class="dock-icon dock-ring" aria-hidden="true">
+        <svg viewBox="0 0 46 46"><defs><linearGradient id="fr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff1e8"/><stop offset="1" stop-color="#ffe0d2"/></linearGradient></defs><rect width="46" height="46" rx="11" fill="url(#fr)"/><g fill="none" stroke="#f0794d" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="23" cy="31.5" rx="16" ry="4.2" opacity=".55"/><path d="M8.2 16.6l6.6-2v13.6l-6.6 2z" fill="#fff6f0"/><path d="M31.2 14.6l6.6 2v13.6l-6.6-2z" fill="#fff6f0"/><rect x="16.2" y="11.6" width="13.6" height="17.6" rx="1.6" fill="#ffffff"/><path d="M19 24.6h8M19 21.8h5"/></g><circle cx="23" cy="16.6" r="2.2" fill="#f0794d"/></svg>
+      </span>
+      <span class="dock-label">featured</span>
+    </a>
+    <a class="dock-item" href="#profile" data-scroll="profile">
+      <span class="dock-icon dock-face" aria-hidden="true"><img src="../assets/portrait.jpg" alt=""></span>
+      <span class="dock-label">profile</span>
+    </a>
+  </nav>
+</body>
+</html>
