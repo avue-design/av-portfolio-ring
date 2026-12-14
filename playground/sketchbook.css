@@ -35,7 +35,7 @@ canvas {
   height: 100%;
 }
 .tools { display: flex; gap: 12px; align-self: start; margin-top: 28px; }
-button {
+:where(main) button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -50,10 +50,10 @@ button {
   font-weight: 500;
   transition: transform .15s, filter .15s;
 }
-button svg { width: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linejoin: round; }
+:where(main) button svg { width: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linejoin: round; }
 #save { background: var(--amber); color: #101a1b; box-shadow: 0 3px #996530; }
-button:hover { filter: brightness(1.1); }
-button:active { transform: translateY(3px); box-shadow: none !important; }
+:where(main) button:hover { filter: brightness(1.1); }
+:where(main) button:active { transform: translateY(3px); box-shadow: none !important; }
 @media (max-width: 750px) {
   main { display: flex; flex-direction: column; min-height: auto; padding: 8px 0 24px; }
   section, .tools { align-self: center; text-align: center; }

@@ -14,8 +14,6 @@
 }
 body { background: var(--ink); overflow-x: clip; }
 :focus-visible { outline-color: var(--text); }
-.studio-header a, .studio-header span { color: var(--grey); letter-spacing: -.01em; }
-.studio-header a:hover { color: var(--text); }
 
 main {
   width: min(94%, 1360px); max-width: none; padding: 0 0 28px;

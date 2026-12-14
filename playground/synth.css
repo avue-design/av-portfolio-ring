@@ -40,7 +40,7 @@ section {
 }
 .panel::after {left:auto;right:1cqw}
 .plate {display:grid;gap:1cqw;justify-items:center;font:italic bold 2.6cqw Arial;letter-spacing:-.15cqw}
-i {
+:where(main) i {
   width:1cqw;height:1cqw;border-radius:100%;
   background:#e64618;box-shadow:0 0 0 .35cqw #171614,0 0 1cqw #ff622c;
 }
@@ -80,7 +80,7 @@ select {
 input {position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;z-index:2;touch-action:none}
 .dial:has(:focus-visible) {outline:2px solid var(--amber)}
 .keys {display:flex;height:27cqw;padding:.5cqw .4cqw 1cqw;touch-action:none}
-button {
+:where(main) button {
   flex:1;min-width:0;display:flex;align-items:end;justify-content:center;
   border:1px solid #221f19;border-radius:0 0 .7cqw .7cqw;
   background:linear-gradient(#988d79,#e6deca 9%,#fffbee 90%,#f4ecd9);
@@ -92,14 +92,14 @@ button {
   color:#bbb6ad;background:linear-gradient(#0d0c0c,#33322f 88%,#171615);
   box-shadow:inset 2px 0 2px #ffffff40,inset -3px 0 3px #000,0 1.2cqw #111,.4cqw 1.6cqw .7cqw #0008;
 }
-button.pressed {translate:0 .7cqw;box-shadow:inset 0 3px 8px #0007;color:#dc5129}
+:where(main) button.pressed {translate:0 .7cqw;box-shadow:inset 0 3px 8px #0007;color:#dc5129}
 p {text-align:center;color:var(--muted);font-size:14px;margin:calc(30px + 3cqw) auto 0;text-wrap:balance}
 @container (max-width: 600px) {
   .panel::before,.panel::after {box-shadow:0 0 2px black,0 29cqw #77736b}
   .panel {display:grid;grid-template-columns:repeat(5,1fr);padding:4cqw 2cqw;row-gap:3cqw}
   .plate,.wave {display:flex;justify-content:center;gap:2cqw;grid-column:span 2;font-size:4cqw}
   .wave {grid-column:span 3;font-size:11px;flex-direction:row-reverse}
-  i {width:2cqw;height:2cqw}
+  :where(main) i {width:2cqw;height:2cqw}
   .dial {width:14cqw;height:14cqw}
   label {grid-template-rows:14cqw auto;letter-spacing:0}
   .keys {height:42cqw}
