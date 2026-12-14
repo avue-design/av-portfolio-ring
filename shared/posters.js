@@ -567,7 +567,19 @@ function posterPolar(ctx, w, h, frame) {
   }
 }
 
+const studio = new Image();
+export function loadStudioPoster() {
+  studio.src = new URL('../playground/studio.webp?v=atlas', import.meta.url);
+  return studio.decode();
+}
+
 function posterField(ctx, w, h, frame) {
+  if (studio.complete && studio.naturalWidth) {
+    const width = h * studio.naturalWidth / studio.naturalHeight;
+    ctx.drawImage(studio, (w - width) / 2, 0, width, h);
+    return;
+  }
+  // Keep the original landscape as a fallback if the studio photo is unavailable.
   const pals = [
     { sky: ['#1d2b4a', '#6a5f86', '#e79a7c', '#f6c79a'], sunHaze: '#ffd2a1', ridge: ['#2c2a43', '#3f3a58', '#5d5373', '#857595', '#b096a4'], ridgeLow: ['#15142a', '#24223a', '#3b3653', '#5f5675', '#8c7890'], mist: 'rgba(245,190,160,0.35)', water: ['#d39b84', '#5a4c66', '#1c1c30'], glint: 'rgba(255,220,190,0.7)' },
     { sky: ['#9cc2d8', '#cfe2ea', '#f2f1e8'], sunHaze: '#fff8e6', ridge: ['#3e5a52', '#58756a', '#7f988d', '#a9bab2', '#c9d5cf'], ridgeLow: ['#1f302b', '#33493f', '#55695f', '#83968c', '#aebcb5'], mist: 'rgba(235,242,240,0.55)', water: ['#6d8f93', '#3a5559', '#1d2f33'], glint: 'rgba(255,255,255,0.6)' },

@@ -90,5 +90,5 @@ export const PROJECTS = [
   },
 ];
 
-// Order of the 3D ring. 'about' is a text surface, 'field' a photography card.
+// Order of the 3D ring. 'about' is a text surface, 'field' opens Studio Module.
 export const RING = ['elmera', 'nordlys', 'about', 'atlas', 'field', 'fjord', 'polar'];

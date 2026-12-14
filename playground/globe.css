@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap');
+
+:root {
+  --ink: #121212;
+  --text: #f2f2ef;
+  --grey: #7c7c78;
+  --chip: #1c1c1b;
+  --chip-2: #2a2a28;
+  --rule: #f2f2ef1a;
+  background: var(--ink);
+  color: var(--text);
+  font: 400 16px/1.4 Geist, Inter, sans-serif;
+  letter-spacing: -.02em;
+}
+body { background: var(--ink); overflow-x: clip; }
+:focus-visible { outline-color: var(--text); }
+
+main {
+  width: min(94%, 1360px); max-width: none; padding: 0 0 28px;
+  height: calc(100svh - 82px); min-height: 600px;
+  display: grid; column-gap: 24px;
+  /* about 40 / 60: the globe on the left, the photos on the right */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 58%;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'head  head head side'
+    'stage stage stage side'
+    'count pill .    side'
+    'note  note note side';
+}
+
+.head { grid-area: head; position: relative; z-index: 2; pointer-events: none; }
+h1 {
+  font: 400 clamp(32px, 3vw, 46px)/.95 'Instrument Serif', Georgia, serif;
+  letter-spacing: -.02em; margin: 0;
+}
+
+.stage {
+  grid-area: stage; position: relative; min-height: 0;
+  margin: -110px -24px -40px; /* let routes fly into the margins, as in the reference */
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  cursor: grab; outline-offset: -8px; border-radius: 12px;
+}
+.stage.is-dragging { cursor: grabbing; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.tip {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  padding: 5px 10px 6px; border: 0; border-radius: 8px;
+  background: var(--chip); color: var(--text);
+  font: 500 14px/16px Geist, Inter, sans-serif; letter-spacing: -.02em; white-space: nowrap;
+  transition: background-color .3s, color .3s; will-change: transform, opacity;
+}
+.tip:hover { background: var(--chip-2); }
+.tip.is-focus { z-index: 3; background: var(--text); color: var(--ink); }
+.tip.upcoming:not(.is-focus) { color: #c9c9c4; }
+.tip-mask { display: block; overflow: hidden; padding-bottom: 2px; margin-bottom: -2px; }
+.tip-text { display: block; }
+
+.count { grid-area: count; align-self: center; margin: 0; color: var(--grey); font-size: 14px; }
+.note { grid-area: note; justify-self: center; margin: 14px 0 0; color: var(--grey); font-size: 14px; line-height: 1.35; text-align: center; }
+
+.pill {
+  grid-area: pill; justify-self: center; align-self: center; position: relative; z-index: 2;
+  display: flex; align-items: center; padding: 6px; border-radius: 999px; background: var(--chip);
+}
+.pill-btn {
+  width: 40px; height: 40px; border-radius: 999px; background: var(--chip-2); border: 0;
+  display: grid; place-items: center; transition: background-color .2s, transform .2s;
+}
+.pill-btn:hover { background: #3a3a37; }
+.pill-btn:active { transform: scale(.94); }
+.pill-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pill-city {
+  display: block; min-width: 118px; padding: 0 8px; overflow: hidden; text-align: center;
+  font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap;
+}
+.pill-city .char { display: inline-block; white-space: pre; }
+
+.side {
+  grid-area: side; min-height: 0; position: relative; z-index: 2;
+  padding-left: 24px; border-left: 1px solid var(--rule);
+}
+
+/* Photo bubbles: a packed cluster of circles per city (layout and motion in globe.js). */
+.gallery { display: flex; flex-direction: column; padding-top: 4px; }
+.gallery h2 {
+  display: flex; justify-content: space-between; margin: 0 0 4px;
+  font-size: 14px; font-weight: 400; letter-spacing: -.02em; color: var(--grey);
+}
+.gallery h2 span { color: var(--text); }
+.bubbles { --box: 240px; position: relative; flex: 1; min-height: 0; }
+.bubble {
+  position: absolute; left: 0; top: 0; width: var(--box); height: var(--box);
+  margin: calc(var(--box) / -2) 0 0 calc(var(--box) / -2);
+  border-radius: 50%; visibility: hidden; will-change: transform;
+}
+.bubble-inner {
+  position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  background: var(--chip); transform: translateZ(0);
+}
+.bubble img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bubble-word .bubble-inner { display: flex; align-items: center; justify-content: center; }
+.bubble-word span {
+  max-width: 70%; font-size: calc(var(--box) * .16); font-weight: 500; line-height: 1;
+  letter-spacing: -.03em; text-align: center;
+}
+.tone-light .bubble-inner { background: var(--text); color: var(--ink); }
+
+@media (max-width: 900px) {
+  main {
+    height: auto; min-height: 0; width: 92%; max-width: 560px; padding-bottom: 40px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas: 'head head' 'stage stage' 'pill pill' 'count note' 'side side';
+    row-gap: 14px;
+  }
+  .stage { margin: -40px -5% -10px; aspect-ratio: 1 / 1.02; }
+  h1 { font-size: clamp(32px, 9vw, 44px); }
+  .note { justify-self: end; align-self: center; margin: 0; text-align: right; max-width: 220px; }
+  .side { border-left: 0; padding: 12px 0 0; }
+  .bubbles { flex: none; aspect-ratio: 1 / 1.05; }
+}

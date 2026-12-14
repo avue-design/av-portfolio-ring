@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600&family=Syne:wght@700&display=swap');
+:root {
+  color-scheme: dark;
+  --paper: #fffaf0;
+  --muted: #b0b8b3;
+  --line: #ffffff29;
+  --amber: #ffca69;
+  background: #101a1b;
+  color: var(--paper);
+  font: 400 15px/1.5 Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button, select, input[type=range] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+/* room for the fixed site menu bar (../shared/nav.css) */
+body { padding-top: 82px; }
+/* the page sets type on :root; give the nav the same base the front page has */
+.nav { font-size: 16px; line-height: normal; letter-spacing: normal; }
+main {
+  width: min(92%, 1100px); margin: 0 auto;
+  padding: clamp(10px, 3vh, 42px) 0 48px;
+}
+h1 {
+  font: 400 clamp(48px, 6.2vw, 94px)/1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -.04em; margin: 0 0 clamp(22px, 4vh, 48px);
+}
+@media (max-width:600px) {
+  main { width: 90%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <title>Sound lab · Studio Module · André Vu</title>
+  <link rel="stylesheet" href="../shared/nav.css">
+  <link rel="stylesheet" href="experiment.css">
+  <link rel="stylesheet" href="synth.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="experiment.js"></script>
+  <script type="module" src="synth.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Sound lab</h1>
+    <section aria-label="Miniature synthesizer">
+      <div class="case">
+        <div class="panel">
+          <div class="plate"><strong>AV–01</strong><i></i></div>
+          <label class="wave"><select aria-label="Waveform"><option value="triangle">Triangle</option><option value="sawtooth">Saw</option><option value="square">Square</option><option value="sine">Sine</option></select>Wave</label>
+        </div>
+        <div class="keys" aria-label="Piano keys"></div>
+      </div>
+      <p>Play the keys by touch or with your keyboard. Drag the knobs to adjust the sound.</p>
+    </section>
+  </main>
+</body>
+</html>
