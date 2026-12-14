@@ -1,15 +1,6 @@
-import { navHTML, wireNav } from '../shared/nav.js';
+import { mountNav } from './site-nav.js';
 
-document.body.insertAdjacentHTML('afterbegin', navHTML({
-  home: '../index.html',
-  links: [
-    { href: '../work/index.html?from=a', label: 'Projects' },
-    { href: './', label: 'Playground', current: true },
-    { href: '../index.html#about', label: 'About' },
-    { href: 'mailto:hello@andrevu.studio', label: 'Contact' },
-  ],
-}));
-wireNav(document.querySelector('.nav'), { delay: 0 });
+mountNav({ delay: 0 });
 
 const scene = document.querySelector('.scene');
 const room = document.querySelector('.room');

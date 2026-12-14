@@ -1,4 +1,7 @@
-const back = document.querySelector('.studio-header a');
+import { mountNav } from './site-nav.js';
+
+const nav = mountNav();
+const back = nav.querySelector('a[aria-current="page"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 if (window.gsap && !reduced.matches) {
   const main = document.querySelector('main');

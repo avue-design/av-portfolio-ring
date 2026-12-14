@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600&family=Syne:wght@700&display=swap');
 :root {
   color-scheme: dark;
   --paper: #fffaf0;
@@ -15,16 +15,10 @@ body { margin: 0; }
 button, input, select { font: inherit; color: inherit; }
 button, select, input[type=range] { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
-.studio-header {
-  display: flex; justify-content: space-between; align-items: center;
-  margin: 0 auto; padding: 22px 0; width: min(92%, 1280px);
-}
-.studio-header a {
-  display: inline-flex; gap: 10px; align-items: center; color: var(--paper);
-  font-size: 14px; text-decoration: none; padding: 8px 0;
-}
-.studio-header a:hover { color: var(--amber); }
-.studio-header span { font-size: 14px; color: var(--muted); }
+/* room for the fixed site menu bar (../shared/nav.css) */
+body { padding-top: 82px; }
+/* the page sets type on :root; give the nav the same base the front page has */
+.nav { font-size: 16px; line-height: normal; letter-spacing: normal; }
 main {
   width: min(92%, 1100px); margin: 0 auto;
   padding: clamp(10px, 3vh, 42px) 0 48px;
@@ -34,8 +28,7 @@ h1 {
   letter-spacing: -.04em; margin: 0 0 clamp(22px, 4vh, 48px);
 }
 @media (max-width:600px) {
-  main, .studio-header { width: 90%; }
-  .studio-header { padding: 14px 0; }
+  main { width: 90%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
