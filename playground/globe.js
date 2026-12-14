@@ -1,8 +1,9 @@
-// Travel log: a dotted network globe with a visited / upcoming checklist.
+// Travel log: a dotted network globe with a photo gallery for the selected place.
 //
 // Edit this list to change the destinations. The order is the itinerary: each
 // place draws a route to the one before and after it. `visited: false` marks an
-// upcoming trip. These are sample places until André's real list is in.
+// upcoming trip (dashed routes, an outlined marker). `timeZone` is not shown at
+// the moment. These are sample places until André's real list is in.
 const DESTINATIONS = [
   { name: 'Oslo', country: 'Norway', lat: 59.91, lon: 10.75, timeZone: 'Europe/Oslo', visited: true },
   { name: 'New York', country: 'United States', lat: 40.71, lon: -74.01, timeZone: 'America/New_York', visited: true },
@@ -42,7 +43,6 @@ const rad = Math.PI / 180;
 const ROLL = -14 * rad;          // the globe's axis leans right, like the reference
 const TILT = 20;                 // the reference holds a fixed tilt and only spins in longitude
 const SPIN = 3;                  // idle drift, degrees per second
-const storageKey = 'studio:sample-travel';
 
 const view = { lon: 0, lat: TILT };
 const trail = { head: 1, tail: 0 };
@@ -51,13 +51,6 @@ let selected;
 let idleAt = 0;
 let drag = null;
 let routeTimeline;
-
-let saved = {};
-try {
-  saved = JSON.parse(localStorage.getItem(storageKey)) || {};
-} catch {
-  $('#notice').textContent = 'Sample destinations · Ticks last for this visit';
-}
 
 function sphere(lat, lon) {
   const c = Math.cos(lat * rad);
@@ -80,9 +73,7 @@ function project([x, y, z]) {
 
 const places = DESTINATIONS.map(d => ({
   ...d,
-  visited: saved[d.name] ?? d.visited,
   point: sphere(d.lat, d.lon),
-  clock: new Intl.DateTimeFormat('en-GB', { timeZone: d.timeZone, timeStyle: 'short' }),
 }));
 
 // Land dots, sampled from the Natural Earth mask at even spacing along each parallel.
@@ -303,7 +294,6 @@ function select(place, { instant = false } = {}) {
   for (const p of places) {
     p.tip.classList.toggle('is-focus', p === place);
     p.tip.setAttribute('aria-pressed', p === place);
-    p.button.setAttribute('aria-pressed', p === place);
   }
   setPillCity(place.name);
   showGallery(place, { instant });
@@ -532,57 +522,16 @@ function summary() {
   $('#count').textContent = `${places.length} places`;
 }
 
-function group() {
-  for (const place of places) {
-    $(place.visited ? '#visited' : '#upcoming').append(place.row);
-    place.tip.classList.toggle('upcoming', !place.visited);
-  }
-  $('#visited-count').textContent = $('#visited').childElementCount;
-  $('#upcoming-count').textContent = $('#upcoming').childElementCount;
-  summary();
-}
-
-function tick() {
-  for (const place of places) place.time.textContent = place.clock.format(new Date());
-}
-
 for (const place of places) {
   const tip = document.createElement('button');
   tip.className = 'tip';
   tip.innerHTML = '<span class="tip-mask"><span class="tip-text"></span></span>';
   tip.querySelector('.tip-text').textContent = place.name;
   tip.setAttribute('aria-label', `${place.name}, ${place.country}`);
+  tip.classList.toggle('upcoming', !place.visited);
   stage.append(tip);
-
-  const row = document.createElement('li');
-  row.className = 'row';
-  const check = document.createElement('input');
-  check.type = 'checkbox';
-  check.checked = place.visited;
-  check.setAttribute('aria-label', `Visited ${place.name}`);
-  const button = document.createElement('button');
-  const name = document.createElement('b');
-  name.textContent = place.name;
-  const country = document.createElement('small');
-  country.textContent = place.country;
-  const time = document.createElement('time');
-  button.append(name, country, time);
-  row.append(check, button);
-  Object.assign(place, { tip, row, button, time });
-
-  tip.onclick = button.onclick = () => select(place);
-  check.onchange = () => {
-    place.visited = check.checked;
-    saved[place.name] = place.visited;
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(saved));
-    } catch {
-      $('#notice').textContent = 'Sample destinations · Ticks last for this visit';
-    }
-    group();
-    check.focus({ preventScroll: true });
-    select(place);
-  };
+  place.tip = tip;
+  tip.onclick = () => select(place);
 }
 
 const step = direction => select(places[(places.indexOf(selected) + direction + places.length) % places.length]);
@@ -635,9 +584,7 @@ stage.addEventListener('keydown', event => {
   idleAt = performance.now() + 1500;
 });
 
-group();
-tick();
-setInterval(tick, 15000);
+summary();
 new ResizeObserver(resize).observe(stage);
 resize();
 new ResizeObserver(resizeGallery).observe(field);
