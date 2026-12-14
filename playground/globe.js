@@ -13,6 +13,24 @@ const DESTINATIONS = [
   { name: 'Sydney', country: 'Australia', lat: -33.87, lon: 151.21, timeZone: 'Australia/Sydney', visited: false },
 ];
 
+// Photos for each place, shown as a cluster of circles beside the globe. Keep the
+// keys in step with the names above. The first photo is drawn largest, the rest
+// get smaller down the list; six per place fills the cluster best. A photo listed
+// under several places (same `src`) is one circle that glides to its new spot
+// when you switch, like KIT below. These are picsum.photos placeholders with
+// fixed seeds: swap each `src` for a real photo (e.g. 'photographs/oslo-1.jpg').
+const photo = seed => ({ src: `https://picsum.photos/seed/${seed}/600/600`, alt: 'Placeholder photo' });
+const KIT = photo('av-travel-kit');
+const GALLERY = {
+  'Oslo': [photo('av-oslo-1'), photo('av-oslo-2'), photo('av-oslo-3'), KIT, photo('av-oslo-4'), photo('av-oslo-5')],
+  'New York': [photo('av-newyork-1'), KIT, photo('av-newyork-2'), photo('av-newyork-3'), photo('av-newyork-4'), photo('av-newyork-5')],
+  'São Paulo': [photo('av-saopaulo-1'), photo('av-saopaulo-2'), photo('av-saopaulo-3'), photo('av-saopaulo-4'), KIT, photo('av-saopaulo-5')],
+  'Cape Town': [photo('av-capetown-1'), photo('av-capetown-2'), KIT, photo('av-capetown-3'), photo('av-capetown-4'), photo('av-capetown-5')],
+  'Mumbai': [photo('av-mumbai-1'), photo('av-mumbai-2'), photo('av-mumbai-3'), photo('av-mumbai-4'), photo('av-mumbai-5'), KIT],
+  'Tokyo': [photo('av-tokyo-1'), KIT, photo('av-tokyo-2'), photo('av-tokyo-3'), photo('av-tokyo-4'), photo('av-tokyo-5')],
+  'Sydney': [photo('av-sydney-1'), photo('av-sydney-2'), photo('av-sydney-3'), photo('av-sydney-4'), KIT, photo('av-sydney-5')],
+};
+
 const $ = selector => document.querySelector(selector);
 const stage = $('#stage');
 const canvas = stage.querySelector('canvas');
@@ -288,6 +306,7 @@ function select(place, { instant = false } = {}) {
     p.button.setAttribute('aria-pressed', p === place);
   }
   setPillCity(place.name);
+  showGallery(place, { instant });
   playRoutes();
 
   const lon = place.lon + Math.round((view.lon - place.lon) / 360) * 360;
@@ -303,6 +322,204 @@ function select(place, { instant = false } = {}) {
   }
   idleAt = performance.now() + 900;
 }
+
+// ---------------------------------------------------------------------------
+// Photo bubbles. Each place's circles are packed by a small simulation: they
+// start on a spiral, get pulled to the middle (more gently along the long side,
+// so the cluster takes the shape of its box) and pushed apart where they touch.
+// On a switch, circles both places share glide (rising a beat before they slide,
+// so the path bows), the rest pop out, and new ones grow out from the middle.
+const field = $('#bubbles');
+const GAP = 10;
+const SIZES = [1, .78, .62, .5, .34, .22]; // photo sizes by position in a place's list
+const WORD_SIZE = { name: .46, status: .36 };
+const bubbles = new Map();                     // key -> { el, img, ... }
+let fieldSize = { w: 0, h: 0 };
+let shown = null;                              // place whose circles are showing
+let gallerySwitch;
+
+// Cubic-bezier easing, solved for x by bisection.
+function bezier(x1, y1, x2, y2) {
+  const f = (a, b, t) => 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t;
+  return x => {
+    if (x <= 0 || x >= 1) return x <= 0 ? 0 : 1;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 24; i++) {
+      const t = (lo + hi) / 2;
+      f(x1, x2, t) < x ? lo = t : hi = t;
+    }
+    return f(y1, y2, (lo + hi) / 2);
+  };
+}
+const easeOut = bezier(.3, .9, .1, 1);         // quick start, long settle
+const easeInOut = bezier(.7, 0, .15, .95);     // slow start, hard middle
+const easeLift = bezier(.5, 0, .2, 1);         // leads easeInOut a little: the rise before the slide
+
+function bubble(key, make) {
+  if (bubbles.has(key)) return bubbles.get(key);
+  const el = document.createElement('div');
+  el.className = 'bubble';
+  el.setAttribute('aria-hidden', 'true');
+  const inner = document.createElement('div');
+  inner.className = 'bubble-inner';
+  el.append(inner);
+  const b = { key, el, inner, x: 0, y: 0, scale: 0 };
+  make(b);
+  field.append(el);
+  bubbles.set(key, b);
+  return b;
+}
+
+function circlesFor(place) {
+  const list = (GALLERY[place.name] || []).slice(0, SIZES.length).map((p, i) => {
+    const b = bubble(`img:${p.src}`, b => {
+      b.img = document.createElement('img');
+      b.img.alt = p.alt;
+      b.img.decoding = 'async';
+      b.img.draggable = false;
+      b.src = p.src;
+      b.inner.append(b.img);
+    });
+    return { b, size: SIZES[i] };
+  });
+  const name = bubble(`name:${place.name}`, b => {
+    b.el.classList.add('bubble-word', 'tone-light');
+    b.inner.innerHTML = '<span></span>';
+    b.inner.firstChild.textContent = place.name;
+  });
+  const status = bubble(`status:${place.visited}`, b => {
+    b.el.classList.add('bubble-word', place.visited ? 'tone-green' : 'tone-bone');
+    b.inner.innerHTML = `<span>${place.visited ? 'Visited' : 'Up next'}</span>`;
+  });
+  // word circles sit among the photos, in a different spot for each place
+  const seed = hash(place.name);
+  list.splice(1 + seed % 3, 0, { b: name, size: WORD_SIZE.name });
+  list.splice(4 + (seed >> 3) % 3, 0, { b: status, size: WORD_SIZE.status });
+  return list;
+}
+
+// A stable number per place, so each one packs differently but always the same way.
+const hash = text => [...text].reduce((h, c) => Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0, 2166136261);
+
+function pack(items, w, h, seed = 0) {
+  if (!items.length || !w || !h) return [];
+  // Size the circles so the cluster fills roughly half the box.
+  const weights = items.map(it => .28 + .72 * it.size);
+  const area = weights.reduce((sum, k) => sum + k * k, 0);
+  const unit = Math.sqrt(w * h * .54 / (Math.PI * area));
+  const nodes = weights.map((k, i) => {
+    const angle = i * 2.39996 + (seed % 628) / 100, dist = Math.sqrt(i) * unit * .9;
+    return { r: k * unit, x: Math.cos(angle) * dist, y: Math.sin(angle) * dist };
+  });
+  const aspect = w / h;
+  const pullX = .06 * Math.min(1, 1 / aspect), pullY = .06 * Math.min(1, aspect);
+  for (let step = 0; step < 320; step++) {
+    for (const n of nodes) { n.x -= n.x * pullX; n.y -= n.y * pullY; }
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          let dx = b.x - a.x, dy = b.y - a.y;
+          let d = Math.hypot(dx, dy);
+          const min = a.r + b.r + GAP;
+          if (d >= min) continue;
+          if (d < 1e-3) { dx = 1; dy = 0; d = 1; }
+          const push = (min - d) / d, ma = b.r * b.r / (a.r * a.r + b.r * b.r);
+          a.x -= dx * push * ma; a.y -= dy * push * ma;
+          b.x += dx * push * (1 - ma); b.y += dy * push * (1 - ma);
+        }
+      }
+    }
+  }
+  // Centre the cluster and shrink it if it spills out of the box.
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const n of nodes) {
+    x0 = Math.min(x0, n.x - n.r); x1 = Math.max(x1, n.x + n.r);
+    y0 = Math.min(y0, n.y - n.r); y1 = Math.max(y1, n.y + n.r);
+  }
+  const fit = Math.min(1, (w - 4) / (x1 - x0), (h - 4) / (y1 - y0));
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  return nodes.map(n => ({ x: w / 2 + (n.x - mx) * fit, y: h / 2 + (n.y - my) * fit, d: 2 * n.r * fit }));
+}
+
+function layout(place) {
+  const items = circlesFor(place);
+  const spots = pack(items, fieldSize.w, fieldSize.h, hash(place.name));
+  return items.map((it, i) => ({ b: it.b, ...spots[i] }));
+}
+
+function apply(b) {
+  b.el.style.transform = `translate3d(${b.x.toFixed(2)}px, ${b.y.toFixed(2)}px, 0) scale(${b.scale.toFixed(4)})`;
+  const on = b.scale > .001 && b.alpha !== 0;
+  b.el.style.visibility = on ? 'inherit' : 'hidden';
+  b.el.style.opacity = b.alpha ?? 1;
+}
+
+function showGallery(place, { instant = false } = {}) {
+  const box = fieldSize.box;
+  $('#gallery-city').textContent = place.name;
+  field.setAttribute('aria-label', `Photos from ${place.name}`);
+  if (!box) { shown = place; return; }
+  const next = layout(place);
+  const incoming = new Set(next.map(n => n.b));
+  for (const { b } of next) {
+    if (b.img && !b.img.src) b.img.src = b.src;
+    b.el.setAttribute('aria-hidden', 'false');
+  }
+
+  gallerySwitch?.kill();
+  const g = gsap();
+  shown = place;
+  if (!g || instant) {
+    for (const b of bubbles.values()) {
+      const n = next.find(n => n.b === b);
+      Object.assign(b, n ? { x: n.x, y: n.y, scale: n.d / box, alpha: 1 } : { scale: 0, alpha: 0 });
+      if (!n) b.el.setAttribute('aria-hidden', 'true');
+      if (b.img) b.img.style.transform = '';
+      apply(b);
+    }
+    return;
+  }
+
+  const tl = g.timeline({ onUpdate: () => bubbles.forEach(apply) });
+  gallerySwitch = tl;
+  // old circles pop out
+  const leaving = [...bubbles.values()].filter(b => !incoming.has(b) && b.scale > .001);
+  leaving.forEach((b, i) => {
+    b.el.setAttribute('aria-hidden', 'true');
+    tl.to(b, { scale: 0, alpha: 0, duration: .3, ease: easeInOut }, i * .012);
+  });
+  // shared circles glide and resize; new ones grow out from the middle
+  let born = 0;
+  for (const n of next) {
+    const b = n.b, scale = n.d / box;
+    if (b.scale > .001 && b.alpha > 0) {   // showing, or caught mid-pop: carry on from here
+      tl.to(b, { x: n.x, scale, alpha: 1, duration: .85, ease: easeInOut }, .06);
+      tl.to(b, { y: n.y, duration: .85, ease: easeLift }, .06);
+    } else {
+      const at = .18 + born++ * .05;
+      const cx = fieldSize.w / 2, cy = fieldSize.h / 2;
+      tl.fromTo(b, { x: cx + (n.x - cx) * .55, y: cy + (n.y - cy) * .55, scale: 0, alpha: 1 },
+        { x: n.x, y: n.y, scale, duration: .62, ease: easeOut, immediateRender: false }, at);
+      if (b.img) tl.fromTo(b.img, { scale: 1.16 }, { scale: 1, duration: .9, ease: easeOut, immediateRender: false }, at);
+    }
+  }
+}
+
+function resizeGallery() {
+  const w = field.clientWidth, h = field.clientHeight;
+  if (!w || !h || (w === fieldSize.w && h === fieldSize.h)) return;
+  // Draw every circle at the largest size any place needs, and scale down from there.
+  fieldSize = { w, h, box: 0 };
+  const box = Math.ceil(Math.max(...places.map(p => Math.max(...layout(p).map(n => n.d)))));
+  fieldSize.box = box;
+  field.style.setProperty('--box', `${box}px`);
+  if (shown) showGallery(shown, { instant: true });
+}
+
+// Fetch the other places' photos once the page is idle, so a switch never grows empty circles.
+const preload = () => bubbles.forEach(b => { if (b.img && !b.img.src) b.img.src = b.src; });
+addEventListener('load', () => (window.requestIdleCallback || setTimeout)(preload, { timeout: 2000 }));
 
 function summary() {
   const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
@@ -423,5 +640,6 @@ tick();
 setInterval(tick, 15000);
 new ResizeObserver(resize).observe(stage);
 resize();
+new ResizeObserver(resizeGallery).observe(field);
 select(places[0], { instant: true });
 requestAnimationFrame(frame);
