@@ -10,11 +10,34 @@
   <link rel="stylesheet" href="../shared/nav.css">
   <link rel="stylesheet" href="studio.css?v=atlas">
   <link rel="stylesheet" href="radio.css">
+  <link rel="stylesheet" href="preloader.css">
+  <script>
+    // The gooey preloader plays once per session and never with reduced motion.
+    try {
+      if (sessionStorage.getItem('studio:preloaded') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('pl-off');
+    } catch { document.documentElement.classList.add('pl-off'); }
+    // Failsafe: never leave the cover up if the script fails to load.
+    setTimeout(() => { const pl = document.querySelector('.pl'); if (pl) { pl.remove(); document.querySelectorAll('[inert]').forEach(el => { el.inert = false; }); } }, 10000);
+  </script>
+  <script type="module" src="preloader.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script type="module" src="studio.js?v=atlas"></script>
   <script type="module" src="radio.js"></script>
 </head>
 <body>
+  <div class="pl" role="progressbar" aria-label="Loading Studio Module" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <svg class="pl-goo" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="pl-goo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="0"/>
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/>
+        </filter>
+      </defs>
+      <g filter="url(#pl-goo)"></g>
+    </svg>
+    <p class="pl-count" aria-hidden="true"></p>
+    <button class="pl-skip" type="button">Skip intro</button>
+  </div>
   <main>
     <h1>Studio Module</h1>
     <div class="room" id="room">

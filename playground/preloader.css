@@ -1,0 +1,31 @@
+/* Gooey preloader for Studio Module: blobs spiral into one drop, a rolling
+   counter crosses the bottom, then the studio opens through a growing circle. */
+.pl {
+  position: fixed; inset: 0; z-index: 100;
+  background: #101a1b; color: #fffaf0;
+  cursor: pointer; overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--pl-hole, 0px), #000 calc(var(--pl-hole, 0px) + .5px));
+          mask-image: radial-gradient(circle at 50% 50%, transparent var(--pl-hole, 0px), #000 calc(var(--pl-hole, 0px) + .5px));
+}
+html.pl-off .pl { display: none; }
+.pl-goo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pl-goo circle { fill: #fffaf0; }
+
+.pl-count {
+  position: absolute; left: 0; bottom: clamp(18px, 4vh, 44px); margin: 0;
+  display: flex; will-change: transform;
+  font: 400 clamp(76px, 11vw, 168px)/1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+}
+.pl-digit { display: block; height: 1em; overflow: hidden; }
+.pl-strip { display: flex; flex-direction: column; will-change: transform; }
+.pl-strip span { display: block; height: 1em; text-align: center; min-width: .5em; }
+.pl-strip.is-hundreds span { min-width: 0; }
+
+.pl-skip {
+  position: absolute; right: clamp(16px, 2.5vw, 40px); top: clamp(16px, 3vh, 32px);
+  padding: 8px 14px; border: 1px solid #fffaf03d; border-radius: 99px; background: none;
+  color: #fffaf0b3; font: 500 13px/1 Inter, sans-serif; letter-spacing: .02em; cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.pl-skip:hover, .pl-skip:focus-visible { color: #fffaf0; border-color: #fffaf0; }
