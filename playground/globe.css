@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap');
+
+:root {
+  --ink: #121212;
+  --text: #f2f2ef;
+  --grey: #7c7c78;
+  --chip: #1c1c1b;
+  --chip-2: #2a2a28;
+  --rule: #f2f2ef1a;
+  background: var(--ink);
+  color: var(--text);
+  font: 400 16px/1.4 Geist, Inter, sans-serif;
+  letter-spacing: -.02em;
+}
+body { background: var(--ink); overflow-x: clip; }
+:focus-visible { outline-color: var(--text); }
+.studio-header a, .studio-header span { color: var(--grey); letter-spacing: -.01em; }
+.studio-header a:hover { color: var(--text); }
+
+main {
+  width: min(94%, 1360px); max-width: none; padding: 0 0 28px;
+  height: calc(100svh - 82px); min-height: 600px;
+  display: grid; column-gap: 24px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 300px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head  head head list'
+    'stage stage stage list'
+    'count pill note list';
+}
+
+.head { grid-area: head; position: relative; z-index: 2; pointer-events: none; }
+h1 {
+  font: 400 clamp(36px, 4.2vw, 56px)/.95 'Instrument Serif', Georgia, serif;
+  letter-spacing: -.02em; margin: 0;
+}
+h1 span { display: block; color: var(--grey); }
+
+.stage {
+  grid-area: stage; position: relative; min-height: 0;
+  margin: -110px -24px -40px; /* let routes fly into the margins, as in the reference */
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  cursor: grab; outline-offset: -8px; border-radius: 12px;
+}
+.stage.is-dragging { cursor: grabbing; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.tip {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  padding: 5px 10px 6px; border: 0; border-radius: 8px;
+  background: var(--chip); color: var(--text);
+  font: 500 14px/16px Geist, Inter, sans-serif; letter-spacing: -.02em; white-space: nowrap;
+  transition: background-color .3s, color .3s; will-change: transform, opacity;
+}
+.tip:hover { background: var(--chip-2); }
+.tip.is-focus { z-index: 3; background: var(--text); color: var(--ink); }
+.tip.upcoming:not(.is-focus) { color: #c9c9c4; }
+.tip-mask { display: block; overflow: hidden; padding-bottom: 2px; margin-bottom: -2px; }
+.tip-text { display: block; }
+
+.count { grid-area: count; align-self: center; margin: 0; color: var(--grey); font-size: 14px; }
+.note { grid-area: note; align-self: center; justify-self: end; margin: 0; color: var(--grey); font-size: 16px; line-height: 1.35; text-align: right; max-width: 300px; }
+
+.pill {
+  grid-area: pill; justify-self: center; align-self: center; position: relative; z-index: 2;
+  display: flex; align-items: center; padding: 6px; border-radius: 999px; background: var(--chip);
+}
+.pill-btn {
+  width: 40px; height: 40px; border-radius: 999px; background: var(--chip-2); border: 0;
+  display: grid; place-items: center; transition: background-color .2s, transform .2s;
+}
+.pill-btn:hover { background: #3a3a37; }
+.pill-btn:active { transform: scale(.94); }
+.pill-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pill-city {
+  display: block; min-width: 118px; padding: 0 8px; overflow: hidden; text-align: center;
+  font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap;
+}
+.pill-city .char { display: inline-block; white-space: pre; }
+
+.list {
+  grid-area: list; align-self: stretch; overflow-y: auto; position: relative; z-index: 2;
+  padding: 4px 0 8px 24px; border-left: 1px solid var(--rule);
+}
+.list h2 {
+  display: flex; justify-content: space-between; margin: 18px 0 8px;
+  font-size: 14px; font-weight: 400; letter-spacing: -.02em; color: var(--grey);
+}
+.list h2:first-child { margin-top: 0; }
+.list ul { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--rule); }
+.row:last-child { border-bottom: 1px solid var(--rule); }
+.row input {
+  appearance: none; -webkit-appearance: none; margin: 0 2px; flex: none;
+  width: 14px; height: 14px; border: 1.5px solid var(--grey); border-radius: 2px;
+  display: grid; place-items: center; transition: border-color .2s, background-color .2s;
+}
+.row input::after {
+  content: ''; width: 6px; height: 6px; background: var(--ink); transform: scale(0); transition: transform .2s;
+}
+.row input:checked { background: var(--text); border-color: var(--text); }
+.row input:checked::after { transform: scale(1); }
+.row input:hover { border-color: var(--text); }
+.row button {
+  flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px;
+  padding: 11px 0; border: 0; background: none; text-align: left; color: var(--grey);
+  transition: color .2s;
+}
+.row button b { font-weight: 500; font-size: 16px; color: var(--text); }
+.row button small { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row button time { margin-left: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+.row button:hover b, .row button[aria-pressed=true] b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.row button[aria-pressed=true] { color: var(--text); }
+.notice { margin: 16px 0 0; color: var(--grey); font-size: 12px; }
+
+@media (max-width: 900px) {
+  main {
+    height: auto; min-height: 0; width: 92%; max-width: 560px; padding-bottom: 40px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas: 'head head' 'stage stage' 'pill pill' 'count note' 'list list';
+    row-gap: 14px;
+  }
+  .stage { margin: -40px -5% -10px; aspect-ratio: 1 / 1.02; }
+  .note { font-size: 14px; max-width: 220px; }
+  .list { border-left: 0; padding: 12px 0 0; }
+}

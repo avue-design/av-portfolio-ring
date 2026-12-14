@@ -1,0 +1,62 @@
+#crt {
+  position: absolute;
+  left: 41%; top: 11.9%; width: 45.5%; height: 48%;
+  transform: skewY(-8deg) rotate(-1deg);
+  border-radius: 11% / 15%;
+  background: url(snowfall.webp) center / cover;
+  box-shadow: 0 0 8px #8279fa55;
+  pointer-events: none;
+}
+.radio {
+  position: absolute; bottom: 4.1%; left: 50%; z-index: 4;
+  transform: translateX(-50%);
+  font-size: 13px;
+}
+.radio-bar, .radio-preview, .radio-error:not(:empty) {
+  background: #101918ed; border: 1px solid #fff3;
+  box-shadow: 0 6px 25px #0003; backdrop-filter: blur(18px);
+}
+.radio-bar { display: flex; align-items: center; border-radius: 32px; padding: 4px; }
+.radio button {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  border: 0; background: transparent; padding: 0; border-radius: 30px;
+  width: 40px; height: 40px; text-align: left;
+}
+.radio button:hover, .radio button[aria-expanded=true] { background: #fff2; }
+.radio.live .radio-bar button:not(#youtube) { display: none; }
+.radio.live #youtube { width: auto; padding: 0 16px; }
+.radio.live #youtube::after { content: 'Close YouTube radio  ×'; }
+.radio svg { width: 19px; height: 19px; fill: currentColor; }
+#play { color: #151d1c; background: #ffda88; }
+#play:hover { background: #ffe7b1; }
+#cover { width: auto; padding: 0 14px 0 6px; margin-left: 3px; }
+#cover img { border-radius: 50%; object-fit: cover; }
+#cover small { color: #b3bdb8; display: block; margin-top: 2px; white-space: nowrap; }
+.sound { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.radio-preview,.radio-error:not(:empty) {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 10px);
+  width: min(386px, 94vw); padding: 9px; border-radius: 16px;
+}
+.radio-preview canvas, .radio-preview iframe { width: 100%; border: 0; border-radius: 9px; vertical-align: middle; }
+.radio-preview canvas { max-height: 55svh; object-fit: contain; }
+.radio-preview iframe { height: 210px; }
+.radio-preview a:not([hidden]) { display: block; padding: 10px 6px 2px; }
+.leaving .radio { opacity: 0; transition: opacity .2s; }
+@media (max-aspect-ratio: 6/5) {
+  .radio { bottom: auto; top: 21%; }
+  .radio-preview, .radio-error:not(:empty) { top: calc(100% + 8px); bottom: auto; }
+}
+@media (max-width: 840px) and (min-aspect-ratio: 6/5) {
+  .radio { left: auto; right: calc(3vw + 140px); transform: none; }
+  .radio-preview { left: auto; right: -60px; transform: none; }
+  #cover img { display: none; }
+  #cover { padding-right: 6px; }
+}
+@media (max-width: 630px) and (orientation: landscape) {
+  .radio { right: 125px; }
+  .radio button { width: 32px; height: 32px; }
+  .radio-preview { right: -100px; }
+  .radio-preview iframe { height: 200px; }
+  #cover span { font-size: 11px; }
+  #cover small { display: none; }
+}

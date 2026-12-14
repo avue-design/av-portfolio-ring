@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <title>Photo lab · Studio Module · André Vu</title>
+  <link rel="stylesheet" href="experiment.css">
+  <link rel="stylesheet" href="camera.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="experiment.js"></script>
+  <script type="module" src="camera.js"></script>
+</head>
+<body>
+  <header class="studio-header">
+    <a href="./"><span aria-hidden="true">←</span> Studio Module</a>
+    <span>Camera</span>
+  </header>
+  <main>
+    <h1>Photo lab</h1>
+    <div class="lab">
+      <section aria-label="Proof viewer">
+        <div class="gate">
+          <img id="proof" alt="">
+          <canvas aria-hidden="true" width="700" height="460"></canvas>
+        </div>
+        <div class="strip" role="group" aria-label="Filmstrip"></div>
+      </section>
+      <aside>
+        <div class="counter"><span>35 mm</span><span aria-live="polite" id="frame"></span></div>
+        <fieldset>
+          <legend>Film stock</legend>
+          <label><input type="radio" name="stock" value="gold" checked>Golden 200</label>
+          <label><input type="radio" name="stock" value="pine">Evergreen 400</label>
+          <label><input type="radio" name="stock" value="mono">Mono 800</label>
+        </fieldset>
+        <label for="exposure">Exposure <output for="exposure"></output></label>
+        <input id="exposure" type="range" min="-2" max="2" step=".1" value="0">
+        <label for="grain">Grain <output for="grain"></output></label>
+        <input id="grain" type="range" min="0" max="100" value="25">
+        <footer><button type="button">Reset</button><a target="_blank" rel="noopener">Unsplash ↗</a></footer>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

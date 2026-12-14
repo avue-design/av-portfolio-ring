@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <title>Pixel studio · Studio Module · André Vu</title>
+  <link rel="stylesheet" href="experiment.css">
+  <link rel="stylesheet" href="computer.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="experiment.js"></script>
+  <script type="module" src="computer.js"></script>
+</head>
+<body>
+  <header class="studio-header">
+    <a href="./"><span aria-hidden="true">←</span> Studio Module</a>
+    <span>Computer</span>
+  </header>
+  <main>
+    <h1>Pixel studio</h1>
+    <section class="computer" aria-label="Pixel editor">
+      <div class="bezel">
+        <div class="glass">
+          <canvas width="24" height="16" tabindex="0" role="application" aria-label="Pixel canvas" aria-describedby="help"></canvas>
+          <div class="cursor" hidden></div>
+        </div>
+      </div>
+      <div class="badge" aria-hidden="true"><span>AV–24</span><i></i>Power</div>
+      <div class="keys">
+        <div class="inks" role="group" aria-label="Drawing tools">
+          <button aria-label="Eraser" aria-pressed="false" title="Eraser">
+            <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 14 14 3l7 7-10 10H9zM8 9l7 7M10 20h11"/></svg>
+          </button>
+        </div>
+        <button id="reset">Reset</button>
+        <button id="save">Save PNG ↓</button>
+      </div>
+    </section>
+    <p id="help">Drag to draw · Arrow keys to move · Space to paint · Delete to erase</p>
+  </main>
+</body>
+</html>

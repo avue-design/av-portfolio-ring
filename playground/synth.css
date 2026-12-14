@@ -1,0 +1,107 @@
+section {
+  width: min(100%, 920px, max(680px, 117vh));
+  margin: clamp(28px, 6vh, 84px) auto 0;
+  container-type: inline-size;
+}
+.case {
+  padding: 2cqw 4cqw 1.6cqw;
+  border-radius: 1.5cqw;
+  background: linear-gradient(110deg,#fa6243,#d42c1e 34%,#a61410 96%,#da3520);
+  box-shadow: inset 0 2px 2px #ffad85,inset 0 -3px 4px #6f0807,
+    0 1cqw #871510,0 1.6cqw #560e09,0 2cqw 1cqw #0009,2cqw 4cqw 6cqw #0008;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.panel,.keys {
+  position: relative;
+  background: #171614;
+  box-shadow: 0 -2px 3px #510800,0 2px 1px #ff8863;
+}
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 3cqw 1cqw 2cqw;
+  border-radius: .7cqw;
+  margin-bottom: 1.6cqw;
+  background: linear-gradient(140deg,#494740,#292826 70%,#36342f);
+  box-shadow: inset 0 0 0 2px #161514,inset 0 4px 6px #0009,0 2px #ff7453;
+}
+.panel::before,.panel::after {
+  content:"";
+  position:absolute;
+  top:1cqw;
+  left:1cqw;
+  width:1cqw;
+  height:1cqw;
+  border-radius:50%;
+  background:linear-gradient(45deg,#827c70 42%,#151414 43% 56%,#ada79a 57%);
+  box-shadow:0 0 2px black,0 11cqw #77736b;
+}
+.panel::after {left:auto;right:1cqw}
+.plate {display:grid;gap:1cqw;justify-items:center;font:italic bold 2.6cqw Arial;letter-spacing:-.15cqw}
+i {
+  width:1cqw;height:1cqw;border-radius:100%;
+  background:#e64618;box-shadow:0 0 0 .35cqw #171614,0 0 1cqw #ff622c;
+}
+.case:has(.pressed) i {background:#fffac4;box-shadow:0 0 .5cqw #ffba39,0 0 2cqw 1cqw #ff5a00}
+label {
+  display:grid;justify-items:center;align-items:center;
+  grid-template-rows:7cqw auto;gap:1.6cqw;
+  font:bold max(10px,1.28cqw) Arial;
+  text-transform:uppercase;letter-spacing:.09em;color:#f0e6ce;
+}
+select {
+  background:#1d1813;color:#ffb354;font: max(12px,1.6cqw) monospace;
+  border:1px solid #080807;border-radius:5px;padding:.9cqw .5cqw;
+  box-shadow:inset 0 3px 6px #000,0 1px #ffffff40;
+}
+.dial {
+  position:relative;width:9cqw;height:9cqw;border-radius:50%;
+  touch-action:none;
+}
+.dial::before,.dial::after {
+  content:"";position:absolute;inset:0;border-radius:50%;
+}
+.dial::before {
+  background:repeating-conic-gradient(from 224deg,#e2d4bd 0 2deg,transparent 2deg 27deg);
+  mask:conic-gradient(from 223deg,black 274deg,transparent 0);
+}
+.dial::after {
+  inset:11%;
+  background:radial-gradient(circle,#232220 64%,transparent 66%),repeating-conic-gradient(#111 0 3deg,#45433f 3deg 6deg);
+  box-shadow:inset 1px 2px 2px #ffffff52,inset -2px -3px 3px #000,1px 3px 3px #000, .5cqw .8cqw .7cqw #0009;
+}
+.dial span {
+  position:absolute;inset:20%;border-radius:50%;z-index:1;
+  background:linear-gradient(#fff2cf 0 0) center top / 8% 36% no-repeat, radial-gradient(circle at 40% 25%,#504d48,#22211f);
+  transform:rotate(var(--angle));box-shadow:0 0 2px black;
+}
+input {position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;z-index:2;touch-action:none}
+.dial:has(:focus-visible) {outline:2px solid var(--amber)}
+.keys {display:flex;height:27cqw;padding:.5cqw .4cqw 1cqw;touch-action:none}
+button {
+  flex:1;min-width:0;display:flex;align-items:end;justify-content:center;
+  border:1px solid #221f19;border-radius:0 0 .7cqw .7cqw;
+  background:linear-gradient(#988d79,#e6deca 9%,#fffbee 90%,#f4ecd9);
+  box-shadow:inset 2px 0 2px #fff9,inset -2px -2px 2px #bdb39d,0 .8cqw #aba18a;
+  color:#766e60;font:500 max(11px,1.6cqw) monospace;padding:0 0 1.8cqw;
+}
+.black {
+  position:absolute;left:var(--left);transform:translateX(-50%);top:0;width:5.4%;height:57%;
+  color:#bbb6ad;background:linear-gradient(#0d0c0c,#33322f 88%,#171615);
+  box-shadow:inset 2px 0 2px #ffffff40,inset -3px 0 3px #000,0 1.2cqw #111,.4cqw 1.6cqw .7cqw #0008;
+}
+button.pressed {translate:0 .7cqw;box-shadow:inset 0 3px 8px #0007;color:#dc5129}
+p {text-align:center;color:var(--muted);font-size:14px;margin:calc(30px + 3cqw) auto 0;text-wrap:balance}
+@container (max-width: 600px) {
+  .panel::before,.panel::after {box-shadow:0 0 2px black,0 29cqw #77736b}
+  .panel {display:grid;grid-template-columns:repeat(5,1fr);padding:4cqw 2cqw;row-gap:3cqw}
+  .plate,.wave {display:flex;justify-content:center;gap:2cqw;grid-column:span 2;font-size:4cqw}
+  .wave {grid-column:span 3;font-size:11px;flex-direction:row-reverse}
+  i {width:2cqw;height:2cqw}
+  .dial {width:14cqw;height:14cqw}
+  label {grid-template-rows:14cqw auto;letter-spacing:0}
+  .keys {height:42cqw}
+  button {padding-bottom:3cqw}
+}

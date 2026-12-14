@@ -2,7 +2,7 @@
 // The ring zooms the card flat over the viewport, then this sheet takes over
 // (same image, full bleed), insets itself and moves the image into the media column.
 import { PROJECTS, PERSON } from './data.js';
-import { drawPoster, FRAME_COUNT } from './posters.js';
+import { drawPoster, FRAME_COUNT } from './posters.js?v=2';
 
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -20,9 +20,9 @@ export function panelContent(id, { theme = 'dark', from = 'a' } = {}) {
   if (id === 'field') {
     return {
       title: 'Playground',
-      blurb: 'Between projects I photograph places at the edge of the day. Light, distance and quiet are the same things I look for in an interface.',
-      tags: ['Photography', '2021 to now'], href: null,
-      images: [0, 1, 2].map(f => ({ canvas: () => drawPoster('field', f, { scale: 0.75 }), alt: 'Landscape study ' + (f + 1) })),
+      blurb: 'Explore a miniature workshop of photography, pixel art, drawing and sound.',
+      tags: ['Studio Module'], href: 'playground/', hrefLabel: 'Enter the studio',
+      images: [{ src: 'playground/studio.webp?v=atlas', alt: 'A miniature creative studio' }],
     };
   }
   const p = PROJECTS.find(x => x.id === id);

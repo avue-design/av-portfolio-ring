@@ -1,8 +1,8 @@
 // Boots a ring landing for one direction. Each direction's index.html calls boot(config).
 import { PROJECTS, PERSON, RING } from './data.js';
-import { drawPoster } from './posters.js';
+import { drawPoster, loadStudioPoster } from './posters.js?v=2';
 import { createRing } from './ring.js';
-import { createPanel } from './panel.js';
+import { createPanel } from './panel.js?v=2';
 
 const FONTS = ['500 expanded 40px "Archivo"', 'italic 600 40px "Inter Tight"', '500 40px "Inter Tight"', '600 40px "Inter Tight"', '400 20px "DM Mono"', '500 20px "DM Mono"', '40px "Instrument Serif"', 'italic 40px "Instrument Serif"', '400 20px "DM Sans"'];
 
@@ -14,7 +14,7 @@ export function labelFor(id) {
 
 function metaFor(id) {
   if (id === 'about') return PERSON.role;
-  if (id === 'field') return 'Photography, ongoing';
+  if (id === 'field') return 'Studio Module';
   const p = PROJECTS.find(x => x.id === id); return `${p.tags[0]}, ${p.year}`;
 }
 let mcapT;
@@ -31,7 +31,7 @@ export async function boot(cfg) {
   const shot = q.get('shot');
   if (shot) document.documentElement.classList.add('is-shot');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  await Promise.race([Promise.all(FONTS.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]);
+  await Promise.race([Promise.allSettled([loadStudioPoster(), ...FONTS.map(f => document.fonts.load(f))]), new Promise(r => setTimeout(r, 2500))]);
 
   const mobile = innerWidth < 700;
   const order = cfg.order || RING;
@@ -88,6 +88,7 @@ export async function boot(cfg) {
   ring = createRing({
     container, items, theme: cfg.theme, shot, reducedMotion, wheel: cfg.wheel !== false,
     onOpen: async (card, i) => {
+      if (card.id === 'field') return location.assign('playground/');
       openIdx = i;
       document.documentElement.classList.add('is-zoomed');
       cfg.onOpenStart?.(card);
@@ -111,6 +112,7 @@ export async function boot(cfg) {
     if (i >= 0) { const st = ring.state; st.frozen = false; ring.cards[i] && ringOpen(i); }
   }));
   function ringOpen(i) {
+    if (ring.cards[i].id === 'field') return location.assign('playground/');
     const st = ring.state; const cd = ring.cards[i];
     const d = Math.atan2(Math.sin(cd.base + st.rot), Math.cos(cd.base + st.rot));
     st.target = st.rot - d;
@@ -261,9 +263,13 @@ export async function boot(cfg) {
     ring.resume(); ring.state.melt = 0; ring.state.frozen = false;
     document.querySelectorAll('[data-view]').forEach(t => { const cur = t.dataset.view === 'featured'; t.classList.toggle('is-dim', !cur); if (cur) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   });
-  // #playground / #about from another page's menu opens that panel after the intro
-  const hashOpen = { '#playground': 'field', '#about': 'about' }[location.hash];
-  if (hashOpen && !shot) setTimeout(() => { const i = ring.cards.findIndex(c => c.id === hashOpen); if (i >= 0) ringOpen(i); }, 2600);
+  // The About link opens its panel after the intro.
+  if (location.hash === '#about' && !shot) {
+    setTimeout(() => {
+      const index = ring.cards.findIndex(card => card.id === 'about');
+      if (index >= 0) ringOpen(index);
+    }, 2600);
+  }
 
   // warm every project's panel images in idle time after the intro
   if (!shot) {

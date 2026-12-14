@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a1b">
+  <title>Studio Module · André Vu</title>
+  <meta name="description" content="Explore André Vu’s miniature workshop of photography, pixel art, drawing, sound and an interactive travel globe.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Syne:wght@700&display=swap">
+  <link rel="stylesheet" href="../shared/nav.css">
+  <link rel="stylesheet" href="studio.css?v=atlas">
+  <link rel="stylesheet" href="radio.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script type="module" src="studio.js?v=atlas"></script>
+  <script type="module" src="radio.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Studio Module</h1>
+    <div class="room" id="room">
+      <div class="scene">
+        <img src="studio.webp?v=atlas" srcset="studio.webp?v=atlas 1672w, studio@2x.webp 3344w" sizes="(max-aspect-ratio: 6/5) min(133vw, 120svh), min(123vw, 184svh)" width="1672" height="941" alt="A miniature studio with a camera on a tripod, yellow computer, tabletop globe, red synthesizer and open sketchbook.">
+        <a class="object camera" href="camera.html"><span>Camera</span></a>
+        <a class="object computer" href="computer.html"><canvas id="crt" width="400" height="320" aria-hidden="true"></canvas><span>Computer</span></a>
+        <a class="object globe" href="globe.html"><span>Globe</span></a>
+        <a class="object synth" href="synth.html"><span>Synthesizer</span></a>
+        <a class="object sketchbook" href="sketchbook.html"><span>Sketchbook</span></a>
+      </div>
+    </div>
+    <section class="radio" aria-label="Lo-fi radio">
+      <audio src="snowfall.m4a" preload="metadata" loop></audio>
+      <div class="radio-preview" hidden>
+        <canvas width="400" height="320" role="img" aria-label="A woman wearing headphones with a sleeping kitten by a snowy window"></canvas>
+        <div id="stream" hidden></div>
+        <a href="https://www.youtube.com/watch?v=4t4AQ15yj1M" target="_blank" rel="noopener" hidden>Open Christmas lo-fi radio on YouTube ↗</a>
+      </div>
+      <div class="radio-bar">
+        <button id="play" aria-label="Play Snowfall" title="Play Snowfall">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg>
+        </button>
+        <button id="cover" aria-label="Expand animation" aria-expanded="false">
+          <img src="snowfall.webp" alt="" width="34" height="34">
+          <span>Snowfall<small>Studio radio</small></span>
+        </button>
+        <button id="mute" aria-label="Mute" title="Mute">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="sound" d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg>
+        </button>
+        <button id="youtube" title="Christmas lo-fi radio on YouTube" aria-label="Play Christmas lo-fi radio on YouTube" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14q4 0 4 4v8q0 4-4 4H5q-4 0-4-4V8q0-4 4-4ZM10 8v8l7-4Z"/></svg>
+        </button>
+      </div>
+      <div class="radio-error" role="status"></div>
+    </section>
+    <div class="tools" hidden>
+      <button id="out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button id="reset" aria-label="Reset view" title="Reset view">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6.6M4 4v7h7"/></svg>
+      </button>
+      <button id="in" aria-label="Zoom in" title="Zoom in">+</button>
+    </div>
+    <nav class="mobile-objects" aria-label="Studio objects">
+      <a href="camera.html">Camera</a>
+      <a href="computer.html">Computer</a>
+      <a href="synth.html">Synthesizer</a>
+      <a href="sketchbook.html">Sketchbook</a>
+      <a href="globe.html">Globe</a>
+    </nav>
+  </main>
+  <noscript><a href="../index.html" class="home">André Vu · Home</a></noscript>
+</body>
+</html>

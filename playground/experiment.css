@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap');
+:root {
+  color-scheme: dark;
+  --paper: #fffaf0;
+  --muted: #b0b8b3;
+  --line: #ffffff29;
+  --amber: #ffca69;
+  background: #101a1b;
+  color: var(--paper);
+  font: 400 15px/1.5 Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button, select, input[type=range] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.studio-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 0 auto; padding: 22px 0; width: min(92%, 1280px);
+}
+.studio-header a {
+  display: inline-flex; gap: 10px; align-items: center; color: var(--paper);
+  font-size: 14px; text-decoration: none; padding: 8px 0;
+}
+.studio-header a:hover { color: var(--amber); }
+.studio-header span { font-size: 14px; color: var(--muted); }
+main {
+  width: min(92%, 1100px); margin: 0 auto;
+  padding: clamp(10px, 3vh, 42px) 0 48px;
+}
+h1 {
+  font: 400 clamp(48px, 6.2vw, 94px)/1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -.04em; margin: 0 0 clamp(22px, 4vh, 48px);
+}
+@media (max-width:600px) {
+  main, .studio-header { width: 90%; }
+  .studio-header { padding: 14px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
