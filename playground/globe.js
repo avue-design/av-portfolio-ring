@@ -322,7 +322,7 @@ function select(place, { instant = false } = {}) {
 const field = $('#bubbles');
 const GAP = 10;
 const SIZES = [1, .78, .62, .5, .34, .22]; // photo sizes by position in a place's list
-const WORD_SIZE = { name: .46, status: .36 };
+const NAME_SIZE = .46;                       // the city-name circle
 const bubbles = new Map();                     // key -> { el, img, ... }
 let fieldSize = { w: 0, h: 0 };
 let shown = null;                              // place whose circles are showing
@@ -377,14 +377,8 @@ function circlesFor(place) {
     b.inner.innerHTML = '<span></span>';
     b.inner.firstChild.textContent = place.name;
   });
-  const status = bubble(`status:${place.visited}`, b => {
-    b.el.classList.add('bubble-word', place.visited ? 'tone-green' : 'tone-bone');
-    b.inner.innerHTML = `<span>${place.visited ? 'Visited' : 'Up next'}</span>`;
-  });
-  // word circles sit among the photos, in a different spot for each place
-  const seed = hash(place.name);
-  list.splice(1 + seed % 3, 0, { b: name, size: WORD_SIZE.name });
-  list.splice(4 + (seed >> 3) % 3, 0, { b: status, size: WORD_SIZE.status });
+  // the name circle sits among the photos, in a different spot for each place
+  list.splice(1 + hash(place.name) % 3, 0, { b: name, size: NAME_SIZE });
   return list;
 }
 
@@ -511,17 +505,6 @@ function resizeGallery() {
 const preload = () => bubbles.forEach(b => { if (b.img && !b.img.src) b.img.src = b.src; });
 addEventListener('load', () => (window.requestIdleCallback || setTimeout)(preload, { timeout: 2000 }));
 
-function summary() {
-  const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
-  const say = n => words[n] ?? String(n);
-  const seen = places.filter(p => p.visited).length;
-  const next = places.length - seen;
-  $('#summary').textContent = next
-    ? `${say(seen)} visited, ${say(next).toLowerCase()} to go.`
-    : `${say(seen)} places, all visited.`;
-  $('#count').textContent = `${places.length} places`;
-}
-
 for (const place of places) {
   const tip = document.createElement('button');
   tip.className = 'tip';
@@ -584,7 +567,7 @@ stage.addEventListener('keydown', event => {
   idleAt = performance.now() + 1500;
 });
 
-summary();
+$('#count').textContent = `${places.length} places`;
 new ResizeObserver(resize).observe(stage);
 resize();
 new ResizeObserver(resizeGallery).observe(field);
