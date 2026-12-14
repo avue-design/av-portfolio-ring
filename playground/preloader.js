@@ -65,8 +65,10 @@ function run() {
   });
   let ready = false;
   loaded.then(() => { ready = true; });
-  const steps = [.3, .92, 1.54, 2.16];
-  const BURST = .46;
+  // Every timing below is multiplied by SPEED (0.6 = 40% faster than the first cut).
+  const SPEED = .6;
+  const steps = [.3, .92, 1.54, 2.16].map(s => s * SPEED);
+  const BURST = .46 * SPEED;
   let from = 0, to = 0, burstAt = 0, step = 0;
   let value = 0;
   let revealAt = null;
@@ -96,7 +98,7 @@ function run() {
         from = value; to = (step + 1) * 25; burstAt = t; step++;
       }
       value = from + (to - from) * ease.inOut(clamp01((t - burstAt) / BURST));
-      if (step === 4 && value >= 100 && t - burstAt > BURST + .08) finish();
+      if (step === 4 && value >= 100 && t - burstAt > BURST + .08 * SPEED) finish();
     }
     const p = value / 100;
     const shown = Math.round(value);
@@ -118,7 +120,7 @@ function run() {
     centre.setAttribute('cx', cx); centre.setAttribute('cy', cy);
     centre.setAttribute('r', (big * (.46 + .54 * p)).toFixed(2));
     drops.forEach(([size, angle, orbit], i) => {
-      const a = angle + t * .9 + pull * 2.2;
+      const a = angle + t * .9 / SPEED + pull * 2.2;
       const d = unit * .34 * orbit * (1 - pull);
       satellites[i].setAttribute('cx', (cx + Math.cos(a) * d).toFixed(2));
       satellites[i].setAttribute('cy', (cy + Math.sin(a) * d).toFixed(2));
@@ -129,14 +131,14 @@ function run() {
     // reveal: goo relaxes, the centre drop becomes a window onto the studio
     if (revealAt !== null) {
       const r = (now - revealAt) / 1000;
-      const speed = skipped ? .55 : 1.05;
+      const speed = skipped ? .55 : 1.05 * SPEED;
       const k = clamp01(r / speed);
-      goo = 14 * (1 - clamp01(r / .22));
+      goo = 14 * (1 - clamp01(r / (.22 * SPEED)));
       const radius = big + (Math.hypot(w, h) / 2 + 2 - big) * ease.inOutQuart(k);
       loader.style.setProperty('--pl-hole', radius.toFixed(1) + 'px');
-      svg.style.opacity = 1 - clamp01(r / .18);
-      count.style.opacity = 1 - clamp01(r / .3);
-      skip.style.opacity = 1 - clamp01(r / .2);
+      svg.style.opacity = 1 - clamp01(r / (.18 * SPEED));
+      count.style.opacity = 1 - clamp01(r / (.3 * SPEED));
+      skip.style.opacity = 1 - clamp01(r / (.2 * SPEED));
       if (k >= 1) return done();
     }
     blur.setAttribute('stdDeviation', goo.toFixed(2));
@@ -152,6 +154,6 @@ function run() {
     try { sessionStorage.setItem(SEEN, '1'); } catch {}
     const title = document.querySelector('main h1');
     title?.animate([{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-      { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      { duration: 700 * SPEED, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
 }
