@@ -22,11 +22,10 @@ h1 {
 .zoomed h1 { opacity: 0; }
 .zoomed .nav:not(.open) { pointer-events: none; }
 .zoomed .nav :is(a,button) { pointer-events: auto; }
-.zoomed .mobile-objects { background: #101a1be8; padding: 8px 16px; border-radius: 12px; }
 .room.dragging, .room.dragging a { cursor: grabbing; }
 .scene {
   position: absolute; left: 50%; top: 50%;
-  width: min(123vw, 184vh); width: min(123vw, 184svh); aspect-ratio: 1672 / 941;
+  width: min(136vw, 191vh); width: min(136vw, 191svh); aspect-ratio: 1672 / 941;
   transform: translate(-50%, -50%); transform-origin: center;
 }
 .scene > img, .scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -81,22 +80,10 @@ h1 {
 }
 .tools button:hover { background: #fff2; }
 .tools button:disabled { opacity: .35; cursor: default; }
-.mobile-objects { display: none; }
 @media (max-aspect-ratio: 6/5) {
   h1 { left: 5%; top: 13%; bottom: auto; font-size: min(11vw, 8svh); }
   .tools { right: 5%; bottom: auto; top: 13%; }
-  .scene { width: min(133vw, 120svh); top: 49%; }
-  .mobile-objects {
-    position: absolute; bottom: max(5%,env(safe-area-inset-bottom)); left: 5%; right: 5%;
-    display: grid; grid-template-columns: 1fr 1fr; column-gap: 6%;
-  }
-  .mobile-objects a {
-    padding: min(1.3svh, 14px) 0; border-top: 1px solid #fff3;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .mobile-objects a::after { content:'↗'; color: #c1c5bd; }
-  .mobile-objects a:last-child { grid-column: 1 / -1; }
-
+  .scene { width: min(164vw, 134svh); left: 51%; top: 52%; }
   .object span { width: 29px; }
   .object span::before,.object span::after { height: 2px; }
   .object::after { display: none; }
@@ -104,12 +91,12 @@ h1 {
 @media (max-width: 540px) and (orientation: portrait) {
   .tools button { width: 34px; height: 34px; }
 }
-@media (max-height: 530px) and (orientation: landscape) {
-  .scene { width: 166svh; }
+@media (max-height: 530px) and (min-aspect-ratio: 6/5) {
+  .scene { width: 174svh; }
   h1 { font-size: 36px; }
   .tools button { width: 34px; height: 34px; }
 }
-.leaving :is(h1, .tools, .object, .mobile-objects, .nav) { opacity: 0; transition: opacity .2s; }
+.leaving :is(h1, .tools, .object, .nav) { opacity: 0; transition: opacity .2s; }
 .leaving .room { opacity: 0; transition: opacity .3s .51s; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

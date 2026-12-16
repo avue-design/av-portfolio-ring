@@ -23,12 +23,19 @@ const clamp = (v, limit) => Math.max(-limit, Math.min(limit, v));
 let drawRoom;
 let leaving = false;
 
+// The diorama spans about 71% of the image. Offer a wider view when its edges are cropped.
+function fitZoom() {
+  const width = scene.offsetWidth / room.clientWidth;
+  return width > 1.4 ? 1.33 / width : 1;
+}
+let minimumZoom = fitZoom();
+
 function draw() {
   const { zoom, x, y, yaw, pitch } = view;
   document.body.classList.toggle('zoomed', zoom > 1.05);
   scene.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${zoom})`;
   scene.style.setProperty('--inverse', 1 / zoom);
-  document.getElementById('out').disabled = zoom <= 1;
+  document.getElementById('out').disabled = zoom <= minimumZoom + .0001;
   document.getElementById('in').disabled = zoom >= 2.75;
   if (zoom > 1.05 && sceneImage.sizes !== '3344px') sceneImage.sizes = '3344px';
   drawRoom?.(yaw, pitch);
@@ -51,8 +58,8 @@ function reset() {
 
 function zoomBy(delta) {
   if (leaving) return;
-  const zoom = Math.min(2.75, Math.max(1, view.zoom + delta));
-  const ratio = (zoom - 1) / (view.zoom - 1 || 1);
+  const zoom = Math.min(2.75, Math.max(minimumZoom, view.zoom + delta));
+  const ratio = view.zoom > 1 ? Math.max(0, zoom - 1) / (view.zoom - 1) : 0;
   move({ zoom, x: view.x * ratio, y: view.y * ratio }, .5);
 }
 
@@ -87,8 +94,9 @@ room.addEventListener('pointermove', event => {
   }
   view.yaw = clamp(drag.yaw + dx * .00055, .115);
   view.pitch = clamp(drag.pitch + dy * .0004, .065);
-  view.x = clamp(drag.x + dx, scene.offsetWidth * .38 * (view.zoom - 1));
-  view.y = clamp(drag.y + dy, scene.offsetHeight * .38 * (view.zoom - 1));
+  const pan = .38 * Math.max(0, view.zoom - 1);
+  view.x = clamp(drag.x + dx, scene.offsetWidth * pan);
+  view.y = clamp(drag.y + dy, scene.offsetHeight * pan);
   draw();
 });
 function endDrag() {
@@ -97,17 +105,20 @@ function endDrag() {
 }
 room.addEventListener('pointerup', endDrag);
 room.addEventListener('pointercancel', endDrag);
-window.addEventListener('resize', reset);
+window.addEventListener('resize', () => {
+  minimumZoom = fitZoom();
+  reset();
+});
 window.addEventListener('keydown', event => {
   if (event.key === 'Escape') reset();
 });
 
 for (const item of objects) {
   const { link, x, y } = item;
-  const enter = event => {
+  link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
-    if (leaving || (dragged && event.detail && room.contains(event.currentTarget))) return;
+    if (leaving || (dragged && event.detail)) return;
     leaving = true;
     const zoom = Math.max(2.4, view.zoom + .5);
     document.body.classList.add('leaving');
@@ -117,9 +128,7 @@ for (const item of objects) {
       y: (.5 - y) * scene.offsetHeight * zoom,
     };
     move(target, .82, () => location.assign(link.href));
-  };
-  link.addEventListener('click', enter);
-  document.querySelector(`.mobile-objects a[href="${link.getAttribute('href')}"]`).addEventListener('click', enter);
+  });
   link.addEventListener('focus', () => {
     if (link.matches(':focus-visible') && view.zoom > 1) reset();
   });

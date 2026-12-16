@@ -8,7 +8,7 @@
   pointer-events: none;
 }
 .radio {
-  position: absolute; bottom: 4.1%; left: 50%; z-index: 4;
+  position: absolute; bottom: max(4.1%, env(safe-area-inset-bottom)); left: 50%; z-index: 4;
   transform: translateX(-50%);
   font-size: 13px;
 }
@@ -42,10 +42,6 @@
 .radio-preview iframe { height: 210px; }
 .radio-preview a:not([hidden]) { display: block; padding: 10px 6px 2px; }
 .leaving .radio { opacity: 0; transition: opacity .2s; }
-@media (max-aspect-ratio: 6/5) {
-  .radio { bottom: auto; top: 21%; }
-  .radio-preview, .radio-error:not(:empty) { top: calc(100% + 8px); bottom: auto; }
-}
 @media (max-width: 840px) and (min-aspect-ratio: 6/5) {
   .radio { left: auto; right: calc(3vw + 140px); transform: none; }
   .radio-preview { left: auto; right: -60px; transform: none; }
