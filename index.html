@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff5b1f%22/%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script>if (location.hash === '#playground') location.replace('playground/');</script>
+  <script>
+    if (location.hash === '#playground') location.replace('playground/');
+    if (location.hash === '#about') location.replace('about/');
+  </script>
   <link rel="preload" as="image" href="playground/studio.webp?v=atlas">
   <title>André Vu, UX Designer and Technologist</title>
   <meta name="description" content="Portfolio of André Vu, a UX designer and technologist in Oslo who designs digital products and builds them.">
@@ -23,24 +26,6 @@
   <h1 class="sr-only">André Vu, UX Designer and Technologist</h1>
   <div class="gl-stage" aria-hidden="true"></div>
 
-  <header class="nav" id="nav">
-    <div class="nav-pill">
-      <a class="nav-brand" href="./" aria-label="André Vu, home">
-        <span class="nav-logo">AV<sup>®</sup></span>
-        <span class="nav-byline">André Vu</span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Main">
-        <a href="work/index.html?from=a">Projects</a>
-        <a href="playground/">Playground</a>
-        <a href="#about" data-open="about">About</a>
-        <a href="mailto:hello@andrevu.studio">Contact</a>
-      </nav>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
-        <span class="nav-toggle-label">Menu</span>
-        <span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-      </button>
-    </div>
-  </header>
   <nav class="corner corner--bl" aria-label="View">
     <a href="#featured" data-view="featured" aria-current="page">Featured</a><span class="sep">/</span><a class="is-dim" href="#full" data-view="full">Full</a>
   </nav>
@@ -52,10 +37,13 @@
   <div class="pn" hidden></div>
 
   <script type="module">
+    import { mountNav } from './shared/nav.js';
+    mountNav();
+  </script>
+  <script type="module">
     import { boot } from './shared/landing.js?v=2';
     const ready = () => window.gsap ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
     await ready();
-    import('./shared/nav.js').then(m => m.wireNav(document.getElementById('nav')));
     boot({
       variant: 'a',
       theme: { name: 'dark', bg: '#141414', grid: '#3a3a3a', gridStrength: 0, gridFade: 0.095, cell: 0.58, fade: '#141414', fadeAmt: 0.5, layout: { shiftYMobile: -0.035, yaw: -0.075 } },

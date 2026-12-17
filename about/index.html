@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About · André Vu</title>
+  <meta name="description" content="André Vu, a UX designer and technologist based in Oslo. Explore my experience at frog and Elmera Group, from Equinor and Nordea Liv to Funnel and Fuse.">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff5b1f%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif&family=Inter:wght@300;400;500&family=Syne:wght@700&display=swap">
+  <link rel="stylesheet" href="../shared/nav.css">
+  <link rel="stylesheet" href="about.css">
+  <script type="module" src="about.js"></script>
+</head>
+<body>
+  <main>
+    <section class="intro" aria-labelledby="name">
+      <img class="portrait" src="../assets/portrait.jpg" width="1456" height="972" alt="André Vu smiling in a black sweater" fetchpriority="high">
+      <div>
+        <div class="location">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path id="hours" d="M12 12V6"/><path id="minutes" d="M12 12V3"/></svg>
+          Oslo, Norway <time id="local-time"></time>
+        </div>
+        <h1 id="name">André Vu</h1>
+        <p class="role">UX designer and technologist</p>
+        <p>I’ve spent eight years designing and building digital products. I talk to the people who use them, map how they work and turn what I learn into interfaces and code.</p>
+        <a class="text-link" href="mailto:hello@andrevu.studio">hello@andrevu.studio <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="experience" aria-labelledby="experience">
+      <h2 id="experience">Work experience</h2>
+      <ol class="jobs" role="list">
+        <li class="job">
+          <div class="employer">
+            <span class="logo frog" aria-hidden="true"></span>
+            <div>
+              <h3>frog</h3>
+              <p>Part of Capgemini Invent</p>
+              <p class="date"><time>2023</time> – <time>2026</time></p>
+            </div>
+          </div>
+          <ul class="projects" aria-label="Projects at frog">
+            <li>
+              <h4 class="project"><span class="logo equinor" aria-hidden="true"></span>Equinor · STID</h4>
+              <p>I worked on an internal digital library for managing metadata about physical objects on Equinor’s oil platforms.</p>
+            </li>
+            <li>
+              <h4 class="project"><span class="logo nordea" aria-hidden="true"></span>Nordea Liv</h4>
+              <p>I researched how teams worked, mapped their processes and helped improve them for the move to Pega.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="job">
+          <div class="employer">
+            <span class="logo elmera" aria-hidden="true"></span>
+            <div>
+              <h3>Elmera Group</h3>
+              <p>Product design and design systems</p>
+              <p class="date"><time>2026</time> – <time>2027</time></p>
+            </div>
+          </div>
+          <ul class="projects" aria-label="Projects at Elmera Group">
+            <li>
+              <h4 class="project"><span class="logo funnel" aria-hidden="true"></span>Funnel</h4>
+              <p>I used interviews and usability tests to improve how information is organised in Elmera’s internal sales app.</p>
+            </li>
+            <li>
+              <h4><a class="project" href="../work/elmera.html"><span class="logo fuse" aria-hidden="true"></span>Fuse <span class="case-link">Case study <span aria-hidden="true">↗</span></span></a></h4>
+              <p>I set the visual direction for a design system spanning seven brands and brought existing Figma components into Fuse.</p>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="play" aria-labelledby="play">
+      <div>
+        <h2 id="play">Beyond work</h2>
+        <p>The Playground is where I experiment with code. Try a film stock, sketch something or play a few notes on the synth.</p>
+        <a class="text-link" href="../playground/">Explore Playground <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="prints">
+        <a href="../playground/camera.html" aria-label="Open the photo lab"><img src="../playground/photographs/1470770841072-f978cf4d019e.jpg" loading="lazy" alt=""></a>
+        <a href="../playground/sketchbook.html" aria-label="Open the sketchbook"><img src="../playground/studio.webp" loading="lazy" alt=""></a>
+        <a href="../playground/synth.html" aria-label="Open the sound lab"><img src="../playground/studio.webp" loading="lazy" alt=""></a>
+      </div>
+    </section>
+    <footer>
+      <h2>Get in touch</h2>
+      <a class="text-link" href="mailto:hello@andrevu.studio">hello@andrevu.studio <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

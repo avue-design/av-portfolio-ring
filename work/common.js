@@ -1,7 +1,8 @@
-// Shared pieces for the work grid and the case study: URL params, marks, brand ramps,
+// Shared pieces for the work grid and the case study: URL params, marks,
 // status pills, client logos and the code-drawn card mockups. No image files except
 // the portrait. No em dashes in any visible text.
 import { PERSON, PROJECTS } from '../shared/data.js';
+import { drawSystem } from '../shared/fuse-art.js';
 
 export { PERSON, PROJECTS };
 
@@ -53,25 +54,6 @@ export const MARK = `<svg class="mark" viewBox="0 0 40 40" fill="none" stroke="c
 
 export const CHEVRON_LEFT = `<svg viewBox="0 0 10 16" width="7" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>`;
 
-// ---------- brand ramps (Material 3 style tonal steps, OKLCH) ----------
-export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
-const L = [0.972, 0.935, 0.872, 0.795, 0.715, 0.638, 0.56, 0.475, 0.39, 0.3];
-const CF = [0.1, 0.22, 0.44, 0.68, 0.88, 1, 0.96, 0.86, 0.72, 0.56];
-export const BRANDS = [
-  { id: 'fjordkraft', name: 'Fjordkraft', h: 40, c: 0.205 },
-  { id: 'telinet', name: 'Telinet', h: 352, c: 0.17 },
-  { id: 'trondelagkraft', name: 'Trøndelagkraft', h: 158, c: 0.125 },
-  { id: 'ge', name: 'GE', h: 258, c: 0.155 },
-  { id: 'bedrift', name: 'Bedrift', h: 232, c: 0.06 },
-];
-export function ramp(b) {
-  return STEPS.map((s, i) => {
-    let l = L[i];
-    if (b.id === 'ge' && i === 9) l = L[8] - 0.004; // GE collapses at the dark end
-    return `oklch(${l.toFixed(3)} ${(b.c * CF[i]).toFixed(3)} ${b.h})`;
-  });
-}
-
 // ---------- status pill ----------
 const TROPHY = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 2h8v3.2A4 4 0 0 1 8 9.2 4 4 0 0 1 4 5.2Z" fill="#e2a90f"/><path d="M4 3.2H2.2v1.2A2.4 2.4 0 0 0 4.6 6.8M12 3.2h1.8v1.2a2.4 2.4 0 0 1-2.4 2.4" fill="none" stroke="#e2a90f" stroke-width="1.1"/><path d="M7.1 9h1.8v2.6H7.1z" fill="#c9900b"/><path d="M5 12h6v1.8H5z" fill="#9b6c06"/></svg>`;
 export function statusPill(status) {
@@ -89,33 +71,8 @@ export const CLIENT_LOGO = {
 };
 
 // ---------- mockups: each is a 800 x 450 stage scaled to the media box ----------
-function swatchRows(withLabels = true, size = 26, gap = 4, h = size) {
-  return BRANDS.map(b => {
-    const r = ramp(b);
-    const cells = r.map((c, i) => `<i style="background:${c};width:${size}px;height:${h}px"${b.id === 'ge' && i >= 8 ? ' class="flag"' : ''}></i>`).join('');
-    return `<div class="sw-row" style="gap:${gap}px">${withLabels ? `<span>${b.name}</span>` : ''}${cells}</div>`;
-  }).join('');
-}
-
 function mockElmera() {
-  const fk = ramp(BRANDS[0]);
-  return `<div class="stage mk-elmera">
-  <div class="el-panel">
-    <div class="el-head"><span>brand-shades</span><span class="el-count">603 tokens</span></div>
-    <div class="el-steps"><span></span>${STEPS.map(s => `<b>${s}</b>`).join('')}</div>
-    ${swatchRows(true, 26, 4, 33)}
-    <div class="el-foot"><span class="el-warn">GE 800 / 900: 0.4 L* apart</span><span>check-ramps</span></div>
-  </div>
-  <div class="el-preview">
-    <div class="el-select"><i style="background:${fk[5]}"></i>Fjordkraft<svg viewBox="0 0 10 6" width="9"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></div>
-    <div class="el-price"><small>Spotpris</small><strong>0,89</strong><span>kr / kWh</span></div>
-    <div class="el-btn" style="background:${fk[5]}">Bytt strømavtale</div>
-    <div class="el-btn ghost">Se alle avtaler</div>
-    <div class="el-row"><span>Varsler</span><i class="el-toggle" style="background:${fk[5]}"><b></b></i></div>
-    <div class="el-row"><span>Mørk modus</span><i class="el-toggle off"><b></b></i></div>
-    <div class="el-chips"><i style="background:${fk[1]};color:${fk[8]}">Fastpris</i><i style="background:${fk[1]};color:${fk[8]}">Spot</i></div>
-  </div>
-</div>`;
+  return '<canvas class="stage mk-elmera" width="1600" height="900" aria-hidden="true"></canvas>';
 }
 
 function mockNordlys() {
@@ -224,6 +181,8 @@ export function fitStages(root = document) {
   root.querySelectorAll('.card-media').forEach(m => {
     m.style.setProperty('--k', (m.clientWidth / 800).toFixed(4));
     ro && ro.observe(m);
+    const cover = m.querySelector('.mk-elmera');
+    if (cover) drawSystem(cover.getContext('2d'), cover.width, cover.height);
   });
 }
 

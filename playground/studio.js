@@ -1,6 +1,6 @@
 import { mountNav } from './site-nav.js';
 
-mountNav({ delay: 0 });
+mountNav();
 
 const scene = document.querySelector('.scene');
 const room = document.querySelector('.room');

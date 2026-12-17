@@ -13,7 +13,7 @@ export function panelContent(id, { theme = 'dark', from = 'a' } = {}) {
       title: PERSON.name,
       blurb: `${PERSON.about} Based in ${PERSON.location}, working with teams anywhere.`,
       tags: [PERSON.role.split(' and ')[0], 'Oslo'],
-      href: `mailto:${PERSON.email}`, hrefLabel: 'Email André',
+      href: 'about/', hrefLabel: 'More about André',
       images: [{ src: 'assets/portrait.jpg', alt: 'Portrait of André Vu', portrait: true }],
     };
   }
@@ -29,7 +29,7 @@ export function panelContent(id, { theme = 'dark', from = 'a' } = {}) {
   return {
     title: p.name, blurb: p.blurb, tags: [p.tags[0], p.year],
     href: p.href ? `${p.href}?from=${from}` : null, hrefLabel: 'Read the case study',
-    images: [...Array(FRAME_COUNT[id]).keys()].map(f => ({ canvas: () => drawPoster(id, f, { scale: 0.75 }), alt: `${p.name}, image ${f + 1}` })),
+    images: [...Array(FRAME_COUNT[id]).keys()].map(f => ({ canvas: () => drawPoster(id, f, { scale: 0.75 }), alt: p.frameAlt?.[f] ?? `${p.name}, image ${f + 1}` })),
   };
 }
 

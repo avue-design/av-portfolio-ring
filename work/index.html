@@ -16,28 +16,16 @@
     // shot presets render a fixed frame: no scroll restore, no entrance motion
     history.scrollRestoration = 'manual';
     if (new URLSearchParams(location.search).get('shot')) document.documentElement.classList.add('is-shot');
-    // coming from direction A (or straight in): A's colours and menu bar
-    { const f = new URLSearchParams(location.search).get('from'); if (!f || f === 'a') document.documentElement.classList.add('theme-dark', 'has-nav'); }
+    // Use the dark palette unless a light preview is requested.
+    document.documentElement.classList.add('has-nav');
+    const from = new URLSearchParams(location.search).get('from');
+    if (!from || from === 'a') document.documentElement.classList.add('theme-dark');
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script type="module" src="work.js"></script>
   <script type="module">
-    import { navHTML, wireNav } from '../shared/nav.js';
-    if (document.documentElement.classList.contains('has-nav')) {
-      document.body.insertAdjacentHTML('afterbegin', navHTML({ home: '../index.html', links: [
-        { href: 'index.html?from=a', label: 'Projects', current: true },
-        { href: '../playground/', label: 'Playground' },
-        { href: '#profile', label: 'About', attrs: 'data-scroll="profile"' },
-        { href: 'mailto:hello@andrevu.studio', label: 'Contact' },
-      ] }));
-      wireNav(document.getElementById('nav'), { delay: 150 });
-      document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#141414');
-      // About scrolls to the profile card
-      document.querySelector('#navLinks a[data-scroll]').addEventListener('click', e => {
-        e.preventDefault(); const t = document.getElementById('profile');
-        scrollTo({ top: t.getBoundingClientRect().top + scrollY - 100, behavior: 'smooth' });
-      });
-    }
+    import { mountNav } from '../shared/nav.js';
+    mountNav('Projects');
   </script>
 </head>
 <body class="page-work">
@@ -50,7 +38,7 @@
     </a>
     <nav class="top-nav" aria-label="Primary">
       <a href="index.html" data-internal aria-current="page">Work</a>
-      <a href="#profile" data-scroll="profile">Profile</a>
+      <a href="../about/">About</a>
       <a href="mailto:hello@andrevu.studio">Email</a>
     </nav>
   </header>

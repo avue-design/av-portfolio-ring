@@ -16,7 +16,7 @@ const profile = `<article class="card card-profile" id="profile" data-project="p
     </div>
   </div>
   <div class="card-meta">
-    <div class="card-row"><span class="client"><span class="client-mark">${MARK}</span><span>${PERSON.name}</span></span><span class="pill status"><i class="dot dot-shipped"></i><span>Open to work</span></span></div>
+    <div class="card-row"><span class="client"><span class="client-mark">${MARK}</span><span>${PERSON.name}</span></span><a class="pill" href="../about/">About me ↗</a></div>
     <h3 class="card-title"><a href="mailto:${PERSON.email}">${PERSON.email}</a></h3>
   </div>
 </article>`;

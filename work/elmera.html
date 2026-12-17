@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Elmera Design System · André Vu</title>
-  <meta name="description" content="Case study: one source of truth for five energy brands. 603 design tokens synced out of Figma into seven composed themes and a Storybook.">
+  <title>Building Fuse, Elmera Group’s design system · André Vu</title>
+  <meta name="description" content="How I helped design Fuse for Elmera Group, told through a move, four missing digits and one button.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%23f5f5f2%22/%3E%3Cpath d=%22M20 6 34 20 20 34 6 20Z M14 26l6-13 6 13M16 22h8%22 fill=%22none%22 stroke=%22%2316140f%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Syne:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Roboto:wght@400;500;700&family=Syne:wght@700&display=swap">
   <link rel="stylesheet" href="work.css">
   <link rel="stylesheet" href="../shared/nav.css">
   <link rel="stylesheet" href="dark.css">
@@ -16,207 +16,423 @@
   <script>
     history.scrollRestoration = 'manual';
     if (new URLSearchParams(location.search).get('shot')) document.documentElement.classList.add('is-shot');
-    { const f = new URLSearchParams(location.search).get('from'); if (!f || f === 'a') document.documentElement.classList.add('theme-dark', 'has-nav'); }
+    document.documentElement.classList.add('has-nav');
+    const from = new URLSearchParams(location.search).get('from');
+    if (!from || from === 'a') document.documentElement.classList.add('theme-dark');
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script type="module" src="case.js"></script>
   <script type="module" src="hero-loop.js"></script>
   <script type="module">
-    import { navHTML, wireNav } from '../shared/nav.js';
-    if (document.documentElement.classList.contains('has-nav')) {
-      document.body.insertAdjacentHTML('afterbegin', navHTML({ home: '../index.html', links: [
-        { href: 'index.html?from=a', label: 'Projects', current: true },
-        { href: '../playground/', label: 'Playground' },
-        { href: 'index.html?from=a#profile', label: 'About' },
-        { href: 'mailto:hello@andrevu.studio', label: 'Contact' },
-      ] }));
-      wireNav(document.getElementById('nav'), { delay: 150 });
-    }
+    import { mountNav } from '../shared/nav.js';
+    mountNav('Projects');
   </script>
 </head>
 <body class="page-case">
   <a class="skip" href="#tldr">Skip to content</a>
 
-  <a class="case-logo" href="index.html" data-internal aria-label="André Vu, all work" data-mark></a>
-
   <aside class="case-side" aria-label="Case study navigation">
+    <a class="case-logo" href="index.html" data-internal aria-label="André Vu, all work" data-mark></a>
     <a class="back" href="index.html" data-internal><span data-chev></span><span>Back</span></a>
     <nav class="toc" aria-label="On this page">
       <ol>
-        <li><a href="#tldr" data-toc="tldr">TL;DR</a></li>
-        <li><a href="#background" data-toc="background">Background</a></li>
-        <li><a href="#problem" data-toc="problem">Problem</a></li>
-        <li><a href="#process" data-toc="process">Process</a></li>
-        <li><a href="#final" data-toc="final">Final product</a></li>
-        <li><a href="#impact" data-toc="impact">Impact</a></li>
-        <li><a href="#reflections" data-toc="reflections">Reflections</a></li>
+        <li><a href="#tldr" data-toc="tldr">The brief</a></li>
+        <li><a href="#design-process" data-toc="design-process">The process</a></li>
+        <li><a href="#problem" data-toc="problem">The starting point</a></li>
+        <li><a href="#process" data-toc="process">Colour &amp; type</a></li>
+        <li><a href="#component" data-toc="component">The button</a></li>
+        <li><a href="#library" data-toc="library">Figma &amp; code</a></li>
+        <li><a href="#ai-ready" data-toc="ai-ready">AI readiness</a></li>
+        <li><a href="#prototyping" data-toc="prototyping">Prototyping</a></li>
+        <li><a href="#final" data-toc="final">Try it</a></li>
+        <li><a href="#iteration" data-toc="iteration">Design workflow</a></li>
+        <li><a href="#impact" data-toc="impact">Beyond the form</a></li>
+        <li><a href="#result" data-toc="result">The result</a></li>
       </ol>
     </nav>
   </aside>
 
   <header class="case-bar" aria-label="Case study">
     <a class="case-bar-logo" href="index.html" data-internal aria-label="André Vu, all work" data-mark></a>
-    <span class="case-bar-title">Elmera Design System</span>
+    <span class="case-bar-title">Building Fuse</span>
     <a class="back back-sm" href="index.html" data-internal><span data-chev></span><span>Back</span></a>
   </header>
 
   <main class="case" id="main">
-    <figure class="hero-media" data-reveal="hero" aria-label="A token dashboard re-theming itself for five brands, then the five brand ramps fanned out like a swatch deck">
-      <div class="fan" id="fan"></div>
+    <figure class="hero-media">
+      <canvas width="1600" height="900" role="img" aria-label="An exploded view of Fuse’s design layers, from a layout grid through colour and type to a pair of finished buttons"></canvas>
     </figure>
 
     <div class="case-intro">
       <p class="case-client"><span class="client-logo" data-client="elmera"></span>Elmera Group</p>
-      <h1 class="case-title">One Source of Truth</h1>
+      <h1 class="case-title">Building Fuse</h1>
       <ul class="tags" aria-label="Project tags">
-        <li class="tag"><i class="dot dot-shipped"></i>Shipped 2026</li>
         <li class="tag">Design systems</li>
-        <li class="tag">Tokens</li>
-        <li class="tag">Storybook</li>
+        <li class="tag">Figma</li>
+        <li class="tag">2026</li>
       </ul>
     </div>
 
-    <section class="sec sec-tldr" id="tldr" data-sec="tldr">
-      <h2 class="label">TL;DR</h2>
-      <p>Five energy brands were each keeping their own colours by hand. I built the pipeline that made them one system: <strong>603 design tokens</strong> synced out of Figma, transformed into <strong>seven themes</strong>, and documented in a Storybook where switching brand is a single dropdown. The build now catches colour bugs that used to ship.</p>
-      <dl class="facts">
-        <div><dt>Role</dt><dd>Design systems lead</dd></div>
-        <div><dt>Year</dt><dd>2026</dd></div>
-        <div><dt>Scope</dt><dd>Tokens, pipeline, docs</dd></div>
-        <div><dt>Stack</dt><dd>Figma, Style Dictionary, Storybook</dd></div>
-      </dl>
+    <section class="sec sec-tldr" id="tldr" tabindex="-1" data-sec="tldr">
+      <h2 class="label">The brief</h2>
+      <p>How could teams at Elmera Group use AI to prototype and build consistent interfaces while keeping each brand distinct?</p>
+      <p>We built <strong>Fuse</strong>, our shared design system, primarily with AI. I set the visual direction.</p>
     </section>
 
-    <section class="sec" id="background" data-sec="background">
-      <p class="label">Background</p>
-      <h2 class="h2">Five brands, one product</h2>
-      <p>Elmera Group runs five consumer energy brands: Fjordkraft, Telinet, Trøndelagkraft, GE and Bedrift. Same products, same flows, and <strong>five different visual identities</strong> living side by side in one codebase.</p>
+    <section class="sec" id="design-process" data-sec="design-process">
+      <p class="label">The process</p>
+      <h2 class="h2">From Figma to Fuse</h2>
+      <ol class="build-stages" role="list">
+        <li>
+          <svg viewBox="0 0 180 106" fill="none" aria-hidden="true">
+            <g transform="rotate(-17 85 74)">
+              <rect x="49" y="14" width="78" height="76" rx="6" fill="#fff"/>
+              <rect x="56" y="21" width="64" height="37" rx="2" fill="#ff601c"/>
+              <path d="M56 67h41m-41 7h25" stroke="#612008" stroke-width="3"/>
+            </g>
+            <g transform="rotate(10 103 62)">
+              <rect x="77" y="22" width="66" height="71" rx="5" fill="#5c1900"/>
+              <path d="M90 68l12-34h7l12 34h-7l-3-9H99l-3 9zm11-15h8l-4-13z" fill="#fff3ea"/>
+              <path d="M89 80h40" stroke="#ff9768" stroke-width="3"/>
+            </g>
+          </svg>
+          <h3>Start in Figma</h3>
+          <p>I brought existing themes, colours, variables and components into Fuse. Fjordkraft alone had two palettes, for households and businesses.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 180 106" fill="none" aria-hidden="true">
+            <rect x="34" y="14" width="112" height="78" rx="7" fill="#fff"/>
+            <path d="M34 29h112" stroke="#d3cfed"/>
+            <path d="M43 21h1m6 0h1m6 0h1" stroke="#7567b3" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="52" y="39" width="76" height="17" rx="8.5" fill="oklch(0.3209 0.10325 38.8)"/>
+            <rect x="52" y="64" width="76" height="17" rx="8.5" fill="oklch(0.30579 0.03693 215.45)"/>
+            <path d="M72 48h36m-36 25h36" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="m120 51 6 26 5-9 11-2z" fill="#7051ee" stroke="white" stroke-width="1.5"/>
+          </svg>
+          <h3>Reuse one button</h3>
+          <p>We made customer group a separate setting. Switch to business and the same Fjordkraft button changes from brown to dark teal.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 180 106" fill="none" aria-hidden="true">
+            <rect x="31" y="14" width="118" height="78" rx="7" fill="white"/>
+            <path d="M44 29h39" stroke="#194840" stroke-width="5" stroke-linecap="round"/>
+            <rect x="43" y="39" width="94" height="16" rx="3" stroke="#72988a"/>
+            <path d="M50 47h30" stroke="#72988a" stroke-width="3" stroke-linecap="round"/>
+            <rect x="43" y="64" width="52" height="17" rx="8.5" fill="#5c1900"/>
+            <rect x="101" y="64" width="36" height="17" rx="8.5" stroke="#5c1900" stroke-width="1.5"/>
+            <path d="M55 72.5h28" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            <path d="M112 72.5h14" stroke="#5c1900" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="137" cy="28" r="15" fill="#165548" stroke="#d9eee4" stroke-width="3"/>
+            <path d="m131 28 4 4 8-9" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Show how to use it</h3>
+          <p>I checked components and wrote guidelines. In our moving form, “Confirm move” comes first and “Cancel” gets an outline.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="sec" id="problem" data-sec="problem">
-      <p class="label">Problem</p>
-      <h2 class="h2">Five of everything</h2>
-      <p>In practice that meant five sets of colour values kept by hand, drifting apart between Figma and code. A designer's decision reached production only if somebody remembered to retype it. Measured against <a href="https://m3.material.io/styles/color/system/how-the-system-works" target="_blank" rel="noopener">Material 3 tonal palettes</a>, the ramps did not even agree on what a step meant: <strong>GE's 800 and 900 sat 0.4 L* apart</strong>.</p>
-      <figure class="fig fig-black fig-drift" aria-label="Five brand ramps drifting away from their expected lightness steps">
-        <div class="drift" id="drift"></div>
+      <p class="label">The starting point</p>
+      <h2 class="h2">One button, three different looks</h2>
+      <p>It’s moving day. You’re transferring your electricity contract. The <a href="#final">Confirm move</a> button should feel familiar, even when the brand changes.</p>
+      <figure class="exhibit">
+        <div class="specimens">
+          <div class="sample private"><div>Fjordkraft<small>Private</small></div><span>Confirm move</span></div>
+          <div class="sample company"><div>Fjordkraft<small>Company</small></div><span>Confirm move</span></div>
+          <div class="sample guen"><div>Gudbrandsdal Energi<small>Private</small></div><span>Confirm move</span></div>
+        </div>
+        <figcaption>Recreated from three Fuse themes.</figcaption>
       </figure>
-
-      <h3 class="sub">Who paid for the drift</h3>
-      <div class="persona">
-        <svg class="persona-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15.5 13.6 4.9a1.8 1.8 0 0 1 2.5 2.5L5.5 18H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.8 6.7l2.5 2.5" stroke="currentColor" stroke-width="1.5"/></svg>
-        <div>
-          <p class="persona-title">Product designers <span class="pill-green">Primary user</span></p>
-          <p>Picked different step numbers per brand to get the same visual weight, because the steps did not mean the same thing across brands.</p>
-        </div>
-      </div>
-      <div class="persona">
-        <svg class="persona-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 2.5 10 7 15M13 5l4.5 5L13 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div>
-          <p class="persona-title">Front-end developers</p>
-          <p>Retyped hex values from Figma by hand, five times over, and found out about the mistakes in production.</p>
-        </div>
-      </div>
-      <div class="brief">
-        <p class="brief-label">The brief I gave myself</p>
-        <p class="brief-text">Make a change made in Figma arrive in code, in every brand, without anyone retyping a hex value.</p>
-      </div>
+      <p>Early Fuse buttons felt cramped compared with the sales pages. We gave them their own spacing so we could widen them without stretching nearby fields.</p>
     </section>
 
     <section class="sec" id="process" data-sec="process">
-      <p class="label">Process</p>
-      <h2 class="h2">Building the missing pipeline</h2>
-
-      <div class="step">
-        <span class="step-n">01</span>
-        <div class="step-body">
-          <h3 class="step-title">Figma as the source of truth</h3>
-          <p>The system starts in one Figma file, Elmera Core. Variables there are extracted to <code>tokens.json</code>, run through Style Dictionary, and emitted as CSS custom properties, typed TypeScript, flat JSON and a shadcn theme.</p>
-          <p>Nothing downstream is edited by hand. If a value is wrong it is wrong in Figma, and it gets <strong>fixed in one place</strong>.</p>
-        </div>
-      </div>
-
-      <div class="step">
-        <span class="step-n">02</span>
-        <div class="step-body">
-          <h3 class="step-title">Themes compose, they don't multiply</h3>
-          <div class="opt">
-            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <div><p class="opt-title">A file per brand and mode</p><p>Ten files to keep in step, and every new brand doubles the work.</p></div>
+      <p class="label">Colour &amp; type</p>
+      <h2 class="h2">Why isn’t the button orange?</h2>
+      <p>I mark “Confirm move” as the main action. Fjordkraft’s household theme pairs white text with deep brown, leaving orange for the brand.</p>
+      <figure class="exhibit">
+        <div class="palette-plate">
+          <div class="plate-title">Fjordkraft <span>Private · Light</span></div>
+          <div class="palette-row">
+            <span style="--paint:oklch(0.68 0.21747 38.8)">Brand</span>
+            <span style="--paint:oklch(0.3209 0.10325 38.8)">Main action</span>
+            <span style="--paint:oklch(0.8861 0.05413 50.48)">Soft tint</span>
+            <span style="--paint:oklch(0.96042 0.0214 46.99)">Background</span>
           </div>
-          <div class="opt">
-            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <div><p class="opt-title">Hand-kept CSS per brand</p><p>The same drift we set out to remove, just moved into code.</p></div>
+          <div class="type-row"><span>Aa</span><div>Confirm move<small>Roboto Medium · 18 px</small></div></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="sec" id="component" data-sec="component">
+      <p class="label">The button</p>
+      <h2 class="h2">A tight fit</h2>
+      <p>A dashboard needs smaller buttons than a campaign page. We made spacing and type size independent of brand, so both can look like Fjordkraft.</p>
+      <figure class="exhibit">
+        <div class="measures">
+          <div class="measure compact">
+            <p>Compact<small>36 px high</small></p>
+            <div><span>Confirm move</span><small>12 px each side</small></div>
           </div>
-          <div class="opt opt-yes">
-            <svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1.8 7.4l4.4 4.4L14.2 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><p class="opt-title">Brand and mode as stacking cascade layers</p><p><code>.brand-telinet.dark</code> stacks two layers. A new brand is one file.</p></div>
+          <div class="measure roomy">
+            <p>Roomy<small>44 px high</small></p>
+            <div><span>Confirm move</span><small>32 px each side</small></div>
           </div>
         </div>
-      </div>
+        <figcaption>Enlarged to show the space around each label.</figcaption>
+      </figure>
+      <p>On the compact button, two extra pixels per side kept the words clear of the curve.</p>
+      <h3 class="h3" id="base-ui">What if you press twice?</h3>
+      <p>Fuse builds on <strong>Base UI</strong>. Its unstyled button can block a second press while keeping keyboard focus. Fuse adds the brand styling and a spinner while you wait. The form still needs to announce progress to screen readers.</p>
+    </section>
 
-      <div class="step">
-        <span class="step-n">03</span>
-        <div class="step-body">
-          <h3 class="step-title">Docs from Figma descriptions</h3>
-          <p>Variable descriptions written in Figma flow through the pipeline and land as the usage guidance under each swatch in Storybook. <strong>Nobody writes docs twice.</strong> Where a description was never written the docs are blank, and the count is visible: 93 tokens right now.</p>
-          <figure class="fig fig-docs" id="docs" aria-label="A Figma variable description becoming Storybook documentation"></figure>
+    <section class="sec" id="library" data-sec="library">
+      <p class="label">Figma &amp; code</p>
+      <h2 class="h2">Four pixels went missing</h2>
+      <p>The grey button matched in Figma and the browser. In Fjordkraft colours, the Figma version was four pixels narrower. It lacked the extra space around the label.</p>
+      <figure class="exhibit">
+        <div class="bindings">
+          <div>
+            <p>Figma settings</p>
+            <dl>
+              <div><dt>Brand</dt><dd>Fjordkraft</dd></div>
+              <div><dt>Segment</dt><dd>Private</dd></div>
+              <div><dt>Identity</dt><dd>Branded</dd></div>
+              <div><dt>Scheme</dt><dd>Light</dd></div>
+              <div><dt>Density</dt><dd>Dense</dd></div>
+            </dl>
+          </div>
+          <div class="instance">
+            <span>Button / Default</span>
+            <div><span>Confirm move</span></div>
+            <small>Fill · primary</small>
+          </div>
         </div>
-      </div>
+        <figcaption>Figma settings, illustrated. Designers can switch brands without changing spacing.</figcaption>
+      </figure>
+      <p>We now sync reviewed changes back to Figma and test the spacing against a real button in the browser.</p>
+    </section>
 
-      <h3 class="sub">The pipeline, end to end</h3>
-      <figure class="fig fig-black fig-pipe" aria-label="Pipeline diagram: Figma variables to tokens.json to Style Dictionary to five outputs">
-        <div class="pipe" id="pipe"></div>
+    <section class="sec" id="ai-ready" data-sec="ai-ready">
+      <p class="label">Shared guidance</p>
+      <h2 class="h2">An AI-ready design system</h2>
+      <p>The guidelines I wrote for designers are also available to AI assistants. Fuse’s <code>llms.txt</code> index points them to the relevant patterns, components and working examples.</p>
+      <p>For the moving form, I can describe the task and name the brand. The form example shows where the error goes, and the theme supplies the colours.</p>
+    </section>
+
+    <section class="sec" id="prototyping" data-sec="prototyping">
+      <p class="label">Prototyping with AI</p>
+      <h2 class="h2">What can I leave out of the prompt?</h2>
+      <blockquote class="move-request">“Show what happens when a Fjordkraft customer confirms a move with only 14 of the 18 digits in their meter point ID.”</blockquote>
+      <figure class="exhibit move-story">
+        <div class="handoff">
+          <section>
+            <div class="move-brief">
+              <h3>Without Fuse</h3>
+              <p>“Keep the number. Show the error below it. Make ‘Confirm move’ brown and rounded with white text. Outline ‘Cancel’ in brown.”</p>
+            </div>
+            <div class="move-scene manual" role="img" aria-label="Fjordkraft moving form with a moving van and a carton. The message below the 14-digit meter point ID asks for all 18 digits. Confirm move is a solid brown button and Cancel has a brown outline.">
+              <div class="move-copy">
+                <span>Fjordkraft</span>
+                <div class="move-title">Moving home</div>
+                <span>Meter point ID</span>
+                <div class="move-number">00000000000000</div>
+                <div class="move-warning">Your meter point ID needs 18 digits.</div>
+                <div class="move-choice"><span>Confirm move</span><span>Cancel</span></div>
+              </div>
+              <svg class="move-art" viewBox="0 0 300 275" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="162" cy="128" r="102" fill="#d5e4eb"/>
+                <circle cx="210" cy="76" r="30" fill="#fcb862"/>
+                <path fill="#fff" d="M65 66q1-14 19-14c8-28 46-29 53 1q14 0 17 13z"/>
+                <path fill="#86aaa0" d="m42 160 28-53 17 18 36-35 38 41 25-24 63 60z"/>
+                <path fill="#376558" d="m218 165 39-89 23 60h-9l15 29zM8 183l20-47h-8l23-55 34 85z"/>
+                <ellipse cx="150" cy="231" rx="142" ry="13" fill="#c6d2d9"/>
+                <!-- A loaded moving van with a little house on its side. -->
+                <path fill="#39627c" d="M172 121h45q11 0 16 10l18 33 19 9q6 3 6 11v31H167z"/>
+                <path fill="#e9f5fb" d="M194 132h22q5 0 8 6l13 26h-43z"/>
+                <path fill="#adcbd8" d="m203 164 17-30 6 9-12 21z"/>
+                <rect x="37" y="92" width="146" height="114" rx="7" fill="#fff" stroke="#365267" stroke-width="5"/>
+                <path fill="#d47239" d="M40 178h140v12H40z"/>
+                <path fill="#3f667e" d="m82 134 28-23 28 23-6 6-3-2v23H91v-23l-3 2z"/>
+                <path fill="#fff" d="M104 142h12v19h-12z"/>
+                <path stroke="#243c4d" stroke-width="6" stroke-linecap="round" d="M196 177h12"/>
+                <rect x="259" y="182" width="17" height="12" rx="3" fill="#ffcf7d"/>
+                <path fill="#253b49" d="M31 202h249v15H31z"/>
+                <g fill="#233541" stroke="#f2f3f4" stroke-width="4">
+                  <circle cx="97" cy="213" r="23"/><circle cx="229" cy="213" r="23"/>
+                </g>
+                <g fill="#9eb2c1">
+                  <circle cx="97" cy="213" r="10"/><circle cx="229" cy="213" r="10"/>
+                </g>
+                <!-- Carton ready for loading. -->
+                <path fill="#cb793b" d="m14 188 22-10 39 6v46l-21 10-40-6z"/>
+                <path fill="#f1ad65" d="m14 188 40 5v47l-40-6z"/>
+                <path fill="#ffd6a0" d="m14 188 22-10 39 6-21 9z"/>
+                <path fill="#a05a2b" d="m30 190 21-10 10 2-21 9v16l-10-2z"/>
+              </svg>
+            </div>
+          </section>
+          <section>
+            <div class="move-brief">
+              <h3>With Fuse</h3>
+              <p>“Use Fuse’s moving-home example and Fjordkraft’s private customer theme.”</p>
+            </div>
+            <div class="move-scene" role="img" aria-label="Fjordkraft moving form with a packing box and a plant. The message below the 14-digit meter point ID asks for all 18 digits. Confirm move is a solid brown button and Cancel has a brown outline.">
+              <div class="move-copy">
+                <span>Fjordkraft</span>
+                <div class="move-title">Moving home</div>
+                <span>Meter point ID</span>
+                <div class="move-number">00000000000000</div>
+                <div class="move-warning">Enter all 18 digits of the meter point ID.</div>
+                <div class="move-choice"><span>Confirm move</span><span>Cancel</span></div>
+              </div>
+              <svg class="move-art" viewBox="0 0 300 275" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="153" cy="242" rx="137" ry="14" fill="#efcbb9"/>
+                <!-- A framed print packed behind the books. -->
+                <g transform="rotate(12 199 135)">
+                  <rect x="153" y="74" width="112" height="125" rx="3" fill="#5d220b"/>
+                  <path fill="#fffaf1" d="M159 80h100v113H159z"/>
+                  <path fill="#b4d5e0" d="M168 90h82v84h-82z"/>
+                  <circle cx="224" cy="111" r="13" fill="#ff641d"/>
+                  <path fill="#527b74" d="m168 132 22-20 28 31 32-19v50h-82z"/>
+                  <path fill="#143e37" d="m168 148 30-13 31 15 21-3v27h-82z"/>
+                </g>
+                <!-- Houseplant and terracotta pot. -->
+                <g stroke="#174c39" stroke-width="3.5" stroke-linecap="round">
+                  <path d="M104 156Q86 104 103 46M98 124Q92 100 56 82M99 105Q98 88 129 68M98 90Q104 76 79 51"/>
+                </g>
+                <path fill="#175740" d="M98 82C55 75 55 44 56 29c29 5 45 28 42 53ZM103 47C95 29 113 8 136 6c-1 26-10 40-33 41ZM93 110C56 122 36 88 28 75c25-8 53 3 65 35Z"/>
+                <path fill="#3e8564" d="M100 96c-1-35 32-48 57-46-5 25-29 47-57 46ZM105 127c1-22 21-36 45-33-5 25-24 36-45 33Z"/>
+                <path stroke="#8bb27c" stroke-width="1.7" stroke-linecap="round" d="M98 81 68 46m33 49 39-34m-37-15 21-27M90 108 47 84"/>
+                <path fill="#b63d17" d="M69 134h65l-8 46H77z"/>
+                <rect x="65" y="127" width="73" height="13" rx="3" fill="#ff6b32"/>
+                <path fill="#355a66" d="m123 169 23-82 16 5-23 81z"/>
+                <path fill="#f5ae34" d="m141 169 22-69 13 4-20 72z"/>
+                <!-- Open carton, folded flaps and a strip of tape. -->
+                <path fill="#cf6924" d="m55 153 109 10 82-19v85l-80 25-111-15z"/>
+                <path fill="#f4a658" d="m55 153 111 9v92L55 239z"/>
+                <path fill="#ffdc99" d="m95 156 26 2v43l-6-4-5 3-5-4-5 3-5-3z"/>
+                <path fill="#a9531c" d="m55 154 110 9-23 40-87-11z"/>
+                <path fill="#ffc479" d="m55 153 111 9-29 35-112-12z"/>
+                <path fill="#ef8a37" d="m166 162 80-18 35 28-77 22z"/>
+                <path stroke="#783008" stroke-width="1.8" d="m55 153 111 9 80-18"/>
+                <g transform="matrix(1 .12 0 1 69 202)">
+                  <rect width="45" height="25" rx="2" fill="#fff8df"/>
+                  <path d="M7 7h29M7 12h17M7 17h24" stroke="#784126" stroke-width="2"/>
+                </g>
+                <path stroke="#682604" stroke-linecap="round" stroke-width="2.6" d="M188 229v-16m-5 6 5-6 5 3m7 9v-16m-5 7 5-7 5 4m-22 23 22-7"/>
+                <!-- A key and its orange house-shaped tag. -->
+                <g transform="rotate(-17 235 242)">
+                  <path stroke="#536372" stroke-width="6" d="M226 240h-42m6-1v8m9-8v6"/>
+                  <circle cx="227" cy="240" r="9" stroke="#536372" stroke-width="5"/>
+                  <circle cx="240" cy="238" r="12" stroke="#845c42" stroke-width="2.5"/>
+                  <path fill="#ff5814" d="m243 235 15-13 17 13v20h-32z"/>
+                  <path fill="#fff1d1" d="M255 243h8v12h-8z"/>
+                  <circle cx="249" cy="238" r="2.5" fill="#86370c"/>
+                </g>
+              </svg>
+            </div>
+          </section>
+        </div>
+        <figcaption>Illustrative prompts and prototypes.</figcaption>
       </figure>
     </section>
 
     <section class="sec" id="final" data-sec="final">
-      <p class="label">Final product</p>
-      <h2 class="h2">Switching brand is a dropdown</h2>
-      <p>Every component is documented in Storybook against the live tokens. Pick a brand, flip the mode, and the whole canvas re-resolves through the same ramps. This one is built in code, so try it.</p>
-      <div class="sb" id="sb"></div>
-      <p class="caption">a working copy of the docs canvas, five brands, light and dark</p>
+      <p class="label">Try it</p>
+      <h2 class="h2">Can you finish the move?</h2>
+      <p>Press “Confirm move”. Switch brands while the error is visible, then add four digits and try again.</p>
+      <figure class="exhibit">
+        <div id="demo">
+          <fieldset id="modes">
+            <legend class="sr-only">Change the look of the moving form</legend>
+            <label>Brand<select id="brand"></select></label>
+            <label>Customer<select id="segment"><option value="private">Private</option><option value="company">Company</option></select></label>
+            <label>Style<select id="identity"><option value="branded">Branded</option><option value="neutral">Plain</option></select></label>
+            <label>Spacing<select id="density"><option value="comfortable">Roomy</option><option value="dense">Compact</option></select></label>
+          </fieldset>
+          <p id="mode-note" role="status"></p>
+          <details class="button-details">
+            <summary>Button measurements</summary>
+            <dl class="values" aria-label="Default button values">
+              <div><dt>Colour</dt><dd><i></i><span id="primary-value"></span></dd></div>
+              <div><dt>Radius</dt><dd id="radius-value"></dd></div>
+              <div><dt>Text</dt><dd id="type-value"></dd></div>
+              <div><dt>Height</dt><dd id="height-value"></dd></div>
+              <div><dt>Padding</dt><dd id="padding-value"></dd></div>
+            </dl>
+          </details>
+          <div class="surface">
+            <form id="move" autocomplete="off" novalidate>
+              <p id="brand-label"></p>
+              <h3>Moving home</h3>
+              <label for="meter">Meter point ID</label>
+              <input id="meter" inputmode="numeric" value="00000000000000" maxlength="18" aria-describedby="meter-hint meter-error" required>
+              <p id="meter-hint">Use 18 fictional digits.</p>
+              <p id="meter-error" role="alert"></p>
+              <div class="actions"><button type="submit" id="confirm">Confirm move</button><button type="reset">Cancel</button></div>
+              <p id="move-status" role="status"></p>
+            </form>
+          </div>
+        </div>
+        <figcaption>Local demo with fictional data and substitute fonts. No AI calls or submissions.</figcaption>
+      </figure>
+    </section>
 
-      <h3 class="h3">The guardrails</h3>
-      <p>Once every brand resolved through the same ramps, drift became measurable instead of anecdotal. Every change runs the same gates, and a token change is reviewed as a picture, not a hex diff.</p>
-      <div class="chain" aria-label="CI pipeline">
-        <span class="ch ch-1">Build</span><i>→</i><span class="ch ch-2">Ramp check</span><i>→</i><span class="ch ch-3">Typecheck</span><i>→</i><span class="ch ch-4">Stories</span><i>→</i><span class="ch ch-5">Chromatic</span>
-      </div>
-      <div class="term" id="term" aria-label="check-ramps terminal output"></div>
-      <p>The check does not fix GE. It stops the drift getting worse silently and gives a number to measure a fix against. CI runs it non-blocking, so <strong>a second failing brand is a real regression</strong> with an alarm on it.</p>
+    <section class="sec" id="iteration" data-sec="iteration">
+      <p class="label">Design workflow</p>
+      <h2 class="h2">How Fuse helps the team</h2>
+      <ol class="workflow" role="list">
+        <li class="step">
+          <span class="step-n" aria-hidden="true">01</span>
+          <div class="step-body">
+            <h3 class="step-title">Faster iteration</h3>
+            <p>We reuse components to compare layouts and test ideas sooner.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">02</span>
+          <div class="step-body">
+            <h3 class="step-title">Consistency across brands</h3>
+            <p>Each brand keeps its look. Fields and buttons behave the same way.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">03</span>
+          <div class="step-body">
+            <h3 class="step-title">More time for user testing</h3>
+            <p>We can spend more time observing where people hesitate, refining the design and testing again.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="sec" id="impact" data-sec="impact">
-      <p class="label">Impact</p>
-      <h2 class="h2">Where it landed</h2>
-      <div class="stats">
-        <div class="stat"><b>603</b><span>Design tokens</span></div>
-        <div class="stat"><b>5</b><span>Brands</span></div>
-        <div class="stat"><b>7</b><span>Composed themes</span></div>
-        <div class="stat"><b>60</b><span>Storybook stories</span></div>
-      </div>
-      <figure class="fig fig-diff" id="diff" aria-label="A visual diff of one token change across five brands"></figure>
-      <p class="caption">a token change, reviewed by looking at it</p>
-      <p>CI runs build, ramp check, typecheck, every story rendered headless, then Chromatic. An automated changelog records what actually moved per brand, and a contributor runbook documents <strong>the three traps</strong> that otherwise cost an afternoon each.</p>
+      <p class="label">Beyond the form</p>
+      <h2 class="h2">Looking after 24 themes</h2>
+      <p>Seven brands cover twelve combinations of brand and customer group. Each has a plain and a branded theme.</p>
+      <figure class="exhibit">
+        <div class="matrix">
+          <table aria-label="Supported customer segments by brand">
+            <thead><tr><th scope="col">Brand</th><th scope="col">Private</th><th scope="col">Company</th></tr></thead>
+            <tbody id="coverage"></tbody>
+          </table>
+        </div>
+        <figcaption>Each pair shows the plain and branded button colours.</figcaption>
+      </figure>
+      <p>The team checks contrast and keyboard focus and shares updates through preview releases.</p>
     </section>
 
-    <section class="sec" id="reflections" data-sec="reflections">
-      <p class="label">Reflections</p>
-      <div class="refl">
-        <div class="refl-head">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h5.2c1 0 1.8.8 1.8 1.8V16c0-.8-.7-1.5-1.5-1.5H3zM17 4.5h-5.2c-1 0-1.8.8-1.8 1.8V16c0-.8.7-1.5 1.5-1.5H17z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-          <h3>The pipeline was the easy half</h3>
-        </div>
-        <p>What made it stick was writing down the failure modes: the sync that silently succeeds while doing nothing, the export that serves a stale cache, the changelog that eats your entry if you run it twice. A system nobody can safely change is a system that <em>stops being changed</em>.</p>
-      </div>
-      <div class="refl">
-        <div class="refl-head">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.5A6 6 0 1 0 16 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M16.2 3.6v4.2H12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Synced still means somebody ran it</h3>
-        </div>
-        <p>The extraction step still needs a human in the loop. It runs through a Figma desktop bridge rather than an API job, so <em>synced from Figma</em> means someone pressed the button. That is the next thing to fix.</p>
-      </div>
+    <section class="sec" id="result" data-sec="result">
+      <p class="label">The result</p>
+      <h2 class="h2">From Fuse back to Figma</h2>
+      <p>Designers can preview the same form across brands on one Figma frame. Fuse keeps colours and spacing in sync. Our prototype plugin recreates the buttons and fields from the browser as editable Figma components.</p>
+      <dl class="fuse-outputs">
+        <div><dt>Themes shared by React and Effect UI</dt><dd>24</dd></div>
+        <div><dt>Component sets in the Figma prototype</dt><dd>138</dd></div>
+        <div><dt>Pattern guides for designers and AI tools</dt><dd>8</dd></div>
+      </dl>
     </section>
-
 
     <section class="upnext" aria-label="Up next">
       <p class="label label-grey">Up next</p>

@@ -1,5 +1,5 @@
 // Content shared by every direction. Facts come from the current andre-vu-folio site
-// and the Elmera Design System case study draft. No em dashes in any copy.
+// and Fuse documentation. No em dashes in any copy.
 export const PERSON = {
   name: 'André Vu',
   role: 'UX Designer and Technologist',
@@ -15,14 +15,20 @@ export const PERSON = {
 export const PROJECTS = [
   {
     id: 'elmera',
-    name: 'Elmera Design System',
+    name: 'Fuse design system',
     client: 'Elmera Group',
-    title: 'One Source of Truth',
-    status: { label: 'Shipped', kind: 'shipped' },
+    title: 'Building Fuse',
+    status: { label: 'In preview', kind: 'shipped' },
     year: '2026',
-    tags: ['Design systems', 'Tokens', 'Storybook'],
+    tags: ['Design systems', 'Product design'],
+    frameAlt: [
+      'Fuse design system, from colours and type to finished buttons.',
+      'How the confirm button looks for Fjordkraft private, Fjordkraft company and Gudbrandsdal Energi.',
+      'Branded default buttons use 12 pixels of padding per side in dense layouts and 32 in comfortable layouts.',
+      'Two themed move forms show the same meter point ID error with a clear instruction to enter all 18 digits.',
+    ],
     blurb:
-      'Five energy brands were each maintaining their own colours by hand. I built the pipeline that made them one system: 603 design tokens synced out of Figma, transformed into seven themes and documented in a Storybook where switching brand is a single dropdown.',
+      'One button, seven brands. How I helped design Fuse for Elmera Group.',
     href: 'work/elmera.html',
     accent: '#ff5b1f',
     ink: '#14231c',

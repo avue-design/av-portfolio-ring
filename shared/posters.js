@@ -1,3 +1,5 @@
+import { drawSystem, fjord, company, guen } from './fuse-art.js';
+
 // Code-drawn project imagery. Every image on the landing pages comes from here:
 // no image files except the portrait. drawPoster(id, frame, opts) returns a canvas.
 //   frame 0 = hero (ring card + first panel image), 1..3 = panel image stack.
@@ -227,42 +229,6 @@ function browser(ctx, x, y, w, h, drawPage, { dark = false, shadowColor = 'rgba(
 }
 
 // ---------- project screens ----------
-const BRANDS = [
-  { name: 'Fjordkraft', c: ['#fff1ea', '#ffd2bd', '#ffa47f', '#ff7a45', '#ff5b1f', '#e04a12', '#b8390b', '#8a2a08', '#5c1c05'] },
-  { name: 'Telinet', c: ['#eef3ff', '#cfdcff', '#a5bdff', '#7898fb', '#4f73ef', '#3557d2', '#2741a8', '#1b2e7c', '#111d50'] },
-  { name: 'Trøndelagkraft', c: ['#eaf7ef', '#c6ead4', '#94d6b0', '#5ebd88', '#2fa063', '#1f844f', '#17673e', '#104a2d', '#0a301d'] },
-  { name: 'GE', c: ['#fff8e6', '#ffecb8', '#ffdb7e', '#fcc646', '#f2b01e', '#d29312', '#a6720e', '#5b3f08', '#563b07'] },
-  { name: 'Bedrift', c: ['#f1f1f4', '#d9d9e0', '#b6b6c2', '#8d8d9c', '#686878', '#4d4d5c', '#383846', '#262631', '#16161d'] },
-];
-
-function elmeraStorybook(ctx, x, y, w, h, brand = 0) {
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, h);
-  const side = w * 0.2;
-  ctx.fillStyle = '#f6f5f2'; ctx.fillRect(x, y, side, h);
-  text(ctx, 'ELMERA CORE', x + 22, y + 40, { size: 13, weight: 500, font: FONT_MONO, color: '#8a867e', track: 1.5 });
-  ['Foundations', 'Colors', 'Typography', 'Spacing', 'Components', 'Button', 'Input', 'Card', 'Dialog'].forEach((s, i) => {
-    const active = i === 1;
-    if (active) fillRR(ctx, x + 12, y + 62 + i * 36, side - 24, 30, 8, '#ebe8e1');
-    text(ctx, s, x + (i > 4 ? 40 : 24), y + 82 + i * 36, { size: 15, weight: i === 0 || i === 4 ? 600 : 400, color: active ? '#111' : '#55524c' });
-  });
-  const cx = x + side + 36;
-  text(ctx, 'Colors', cx, y + 58, { size: 30, weight: 600, color: '#121212' });
-  fillRR(ctx, x + w - 236, y + 30, 200, 38, 10, '#f1efea');
-  ctx.beginPath(); ctx.arc(x + w - 212, y + 49, 8, 0, 7); ctx.fillStyle = BRANDS[brand].c[4]; ctx.fill();
-  text(ctx, BRANDS[brand].name, x + w - 196, y + 55, { size: 15, weight: 500, color: '#222' });
-  text(ctx, '▾', x + w - 58, y + 55, { size: 14, color: '#777' });
-  const gw = w - side - 72; const rowH = (h - 130) / 5;
-  BRANDS.forEach((b, r) => {
-    const yy = y + 96 + r * rowH;
-    text(ctx, b.name, cx, yy + 16, { size: 13, weight: 500, color: '#6c6860' });
-    const sw = gw / 9;
-    b.c.forEach((c, i) => {
-      fillRR(ctx, cx + i * sw, yy + 26, sw - 6, rowH - 44, 8, c);
-      text(ctx, String((i + 1) * 100), cx + i * sw + 6, yy + rowH - 26, { size: 10, font: FONT_MONO, color: i < 4 ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.75)' });
-    });
-  });
-}
-
 function nordlysScreen(ctx, x, y, w, h, kind = 0) {
   const g = ctx.createLinearGradient(0, y, 0, y + h);
   g.addColorStop(0, '#f4fbf9'); g.addColorStop(1, '#e6f3ef');
@@ -404,56 +370,62 @@ function arcticPhoto(ctx, x, y, w, h, seed) {
 const W = 1536, H = 1056;
 
 function posterElmera(ctx, w, h, frame) {
-  if (frame === 0) {
-    meshGradient(ctx, w, h, '#ff6a2b', [[0.2, 0.25, 0.6, 0.5, '#ff9a5c'], [0.85, 0.8, 0.6, 0.5, '#f04a14'], [0.6, 0.15, 0.4, 0.3, '#ffc39a', 0.8], [0.15, 0.95, 0.5, 0.35, '#e8400f']], 3);
-    // one bold idea: five brand ramps as tall swatch strips, fanned like a paint deck
-    const cx = w * 0.7, base = h * 0.98;
-    BRANDS.forEach((b, i) => {
-      ctx.save(); ctx.translate(cx + (i - 2) * 22, base); ctx.rotate((i - 2) * 0.17);
-      const sw = 132, sh = 96;
-      ctx.save(); shadow(ctx, 40, 16, 'rgba(90,20,0,0.35)'); fillRR(ctx, -sw / 2, -sh * 9 - 30, sw, sh * 9 + 30, 18, '#fbf7f2'); noShadow(ctx); ctx.restore();
-      b.c.forEach((c, k) => { fillRR(ctx, -sw / 2 + 10, -sh * (9 - k) - 18 + 4, sw - 20, sh - 8, 8, c); });
-      ctx.restore();
-    });
-    text(ctx, '603', w * 0.06, h * 0.42, { size: 250, weight: 600, color: '#ffffff', track: -12 });
-    text(ctx, 'tokens, five brands,', w * 0.065, h * 0.52, { size: 52, weight: 500, color: 'rgba(255,255,255,0.92)', track: -1.5 });
-    text(ctx, 'one source of truth.', w * 0.065, h * 0.58, { size: 52, weight: 500, color: 'rgba(255,255,255,0.92)', track: -1.5 });
-  } else if (frame === 1) {
-    ctx.fillStyle = '#f3efe6'; ctx.fillRect(0, 0, w, h);
-    text(ctx, 'One button, five brands', 80, 128, { size: 66, weight: 600, color: '#14231c', track: -1.5 });
-    text(ctx, 'Brand and mode compose as cascade layers.', 80, 184, { size: 30, color: '#6c6860' });
-    BRANDS.forEach((b, i) => {
-      const X = 80 + i * ((w - 160) / 5); const cw = (w - 160) / 5 - 24;
-      const dark = i % 2 === 1;
-      fillRR(ctx, X, 240, cw, h - 330, 22, dark ? '#16161d' : '#ffffff');
-      text(ctx, b.name, X + 24, 292, { size: 24, weight: 600, color: dark ? '#fff' : '#14231c' });
-      text(ctx, dark ? 'dark' : 'light', X + 24, 322, { size: 17, font: FONT_MONO, color: dark ? '#9a9aa6' : '#8a867e', track: 1 });
-      fillRR(ctx, X + 24, 360, cw - 48, 58, 29, b.c[4]);
-      text(ctx, 'Get a quote', X + cw / 2, 397, { size: 21, weight: 600, color: i === 3 ? '#1c1405' : '#fff', align: 'center' });
-      rr(ctx, X + 24, 440, cw - 48, 58, 29); ctx.strokeStyle = b.c[dark ? 3 : 5]; ctx.lineWidth = 2; ctx.stroke();
-      text(ctx, 'Compare plans', X + cw / 2, 477, { size: 21, weight: 500, color: dark ? b.c[2] : b.c[6], align: 'center' });
-      fillRR(ctx, X + 24, 540, cw - 48, 54, 12, dark ? '#24242e' : '#f4f2ee');
-      text(ctx, 'Postcode', X + 42, 573, { size: 16, color: dark ? '#8d8d9c' : '#9a958c' });
-      for (let k = 0; k < 6; k++) fillRR(ctx, X + 24 + k * ((cw - 48) / 6), 630, (cw - 48) / 6 - 6, 120, 8, b.c[k + 2]);
+  if (frame === 0) return drawSystem(ctx, w, h);
+
+  const night = '#192c30', ivory = '#fff5e8';
+  const ink = frame === 2 ? ivory : night;
+  ctx.fillStyle = frame === 2 ? night : ivory;
+  ctx.fillRect(0, 0, w, h);
+  const label = (str, x, y, size, color = ink, weight = 500) =>
+    text(ctx, str, x, y, { size, color, weight, track: -size * .025 });
+  label(['', 'One role, different brands', 'Room for the label', 'Moving home'][frame], 88, 150, 88, ink, 600);
+  if (frame === 1) {
+    [fjord, company, guen].forEach((palette, i) => {
+      const y = 230 + i * 254;
+      fillRR(ctx, 86, y, w - 172, 230, 24, palette.page);
+      label(['Fjordkraft', 'Fjordkraft', 'Gudbrandsdal Energi'][i], 122, y + 105, 47, palette.primary, 600);
+      label(i === 1 ? 'Company' : 'Private', 122, y + 162, 36, palette.primary);
+      [palette.soft, palette.feature, palette.primary].forEach((fill, j) => fillRR(ctx, 640 + j * 86, y + 54, 80, 122, 9, fill));
+      fillRR(ctx, 990, y + 52, 398, 126, i === 2 ? 23 : 63, palette.primary);
+      label('Confirm move', 1054, y + 130, 45, '#fff');
     });
   } else if (frame === 2) {
-    ctx.fillStyle = '#101614'; ctx.fillRect(0, 0, w, h);
-    text(ctx, 'tokens.pipeline', 80, 120, { size: 26, font: FONT_MONO, color: '#6f8a7d', track: 2 });
-    const boxes = [['Figma variables', 'Elmera - Core'], ['tokens.json', '603 tokens'], ['Style Dictionary', 'transform + layer'], ['CSS / JS / JSON', '7 themes'], ['Storybook', '60 stories']];
-    boxes.forEach((b, i) => {
-      const X = 80 + i * ((w - 160) / 5), Y = h * 0.4, bw = (w - 160) / 5 - 50;
-      fillRR(ctx, X, Y, bw, 170, 18, i === 0 ? '#ff5b1f' : '#1b2522');
-      rr(ctx, X, Y, bw, 170, 18); ctx.strokeStyle = i === 0 ? '#ff5b1f' : '#2e3d38'; ctx.lineWidth = 2; ctx.stroke();
-      text(ctx, b[0], X + 22, Y + 64, { size: 27, weight: 600, color: i === 0 ? '#1a0a02' : '#eaf2ee' });
-      text(ctx, b[1], X + 22, Y + 104, { size: 21, font: FONT_MONO, color: i === 0 ? '#3b1405' : '#7f9a8e' });
-      if (i < 4) { ctx.strokeStyle = '#ff5b1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X + bw + 8, Y + 85); ctx.lineTo(X + bw + 42, Y + 85); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X + bw + 32, Y + 75); ctx.lineTo(X + bw + 42, Y + 85); ctx.lineTo(X + bw + 32, Y + 95); ctx.stroke(); }
+    label('Default button   /   Branded identity', 90, 224, 42);
+    ['Dense', 'Comfortable'].forEach((mode, i) => {
+      const y = 320 + i * 360, padding = i ? 160 : 60;
+      const height = i ? 220 : 180;
+      label(mode, 90, y + 78, 52, ink, 600);
+      label((i ? '44' : '36') + ' px high', 90, y + 145, 38);
+      const size = i ? 86 : 70;
+      ctx.font = '500 ' + size + 'px ' + FONT_SANS;
+      const width = ctx.measureText('Confirm move').width + 2 * padding;
+      const x = 954 - width / 2;
+      fillRR(ctx, x, y, width, height, height / 2, ivory);
+      text(ctx, 'Confirm move', 954, y + height / 2, { size, weight: 500, color: night, base: 'middle', align: 'center' });
+      const accent = '#ffac75';
+      for (const d of [x, x + padding, x + width - padding, x + width]) {
+        ctx.fillStyle = accent;
+        ctx.fillRect(d, y - 12, 3, height + 32);
+      }
+      label(padding / 5 + ' px', x, y + height + 66, 36, accent);
     });
-    text(ctx, 'Themes compose, they do not multiply.', 80, h - 120, { size: 58, weight: 500, color: '#eaf2ee', track: -1.2 });
   } else {
-    ctx.fillStyle = '#ece7dc'; ctx.fillRect(0, 0, w, h);
-    fillRR(ctx, 90, 90, w - 180, h - 180, 20, '#0d1110');
-    const L = [['$ npm run check-ramps', '#d6e2dc'], ['', ''], ['  fjordkraft   ok   max drift 0.9 L*', '#7fc79f'], ['  telinet      ok   max drift 1.2 L*', '#7fc79f'], ['  trondelag    ok   max drift 0.7 L*', '#7fc79f'], ['  bedrift      ok   max drift 1.1 L*', '#7fc79f'], ['  ge           FAIL 800 and 900 are 0.4 L* apart', '#ff7a45'], ['', ''], ['  1 brand outside tolerance (known, non-blocking)', '#9aa8a2'], ['  exit 1', '#9aa8a2']];
-    L.forEach((l, i) => text(ctx, l[0], 140, 180 + i * 52, { size: 28, font: FONT_MONO, color: l[1] }));
+    [fjord, guen].forEach((palette, i) => {
+      const x = 86 + 691 * i, r = i ? 18 : 48;
+      fillRR(ctx, x, 236, 665, 720, 28, palette.page);
+      label(i ? 'Gudbrandsdal Energi' : 'Fjordkraft', x + 50, 349, 48, palette.primary, 600);
+      label('Meter point ID', x + 50, 490, 41, palette.primary, 500);
+      fillRR(ctx, x + 48, 523, 569, 106, 18, '#fff');
+      label('00000000000000', x + 80, 593, 42, palette.primary);
+      label('Enter all 18 digits.', x + 50, 692, 36, '#971e14');
+      fillRR(ctx, x + 48, 781, 334, 96, r, palette.primary);
+      label('Confirm move', x + 93, 841, 40, '#fff');
+      rr(ctx, x + 398, 781, 209, 96, r);
+      ctx.strokeStyle = palette.primary;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      label('Cancel', x + 446, 841, 40, palette.primary);
+    });
   }
 }
 

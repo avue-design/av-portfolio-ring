@@ -1,6 +1,6 @@
 # André Vu, portfolio (ring)
 
-Portfolio site for André Vu, UX Designer and Technologist in Oslo. The landing page is a WebGL ring of curved project cards you drag to turn; clicking a card zooms it flat and opens a project panel. FULL melts the ring away and opens the projects page. The projects page and the Elmera Design System case study share the same dark palette and menu.
+Portfolio site for André Vu, UX Designer and Technologist in Oslo. The landing page is a WebGL ring of curved project cards you drag to turn; clicking a card zooms it flat and opens a project panel. FULL melts the ring away and opens the projects page. The projects page and the Elmera Group case study share the same dark palette and menu.
 
 Static HTML, CSS and JavaScript with no build step. three.js 0.170 and GSAP 3.12.5 load from public CDNs; fonts from Google Fonts. Most project artwork is drawn in code (`shared/posters.js`, `work/common.js`). Studio Module uses a local WebP scene and depth map, with four Unsplash landscapes for the photo lab.
 
@@ -24,9 +24,9 @@ Then open http://localhost:8000.
 | `shared/posters.js`, `shared/data.js` | Code-drawn project images; name, bio and projects |
 | `playground/index.html` | Studio Module: drag to tilt the depth mesh, zoom and pan, or choose an object to open its experiment |
 | `work/index.html` | Projects page |
-| `work/elmera.html` | Elmera Design System case study, with the looping hero |
+| `work/elmera.html` | Building Fuse, with a moving-home demo and shared artwork from `shared/fuse-art.js` |
 
 ## Notes
 
 - Only Elmera has a written case study. Nordlys, Atlas Journeys, Fjord & Co and Polar Archive carry placeholder copy; edit them in `shared/data.js`.
-- Without WebGL the landing shows a plain project list. Reduced motion turns off the intro spin, bend and the case hero loop.
+- Without WebGL the landing shows a plain project list. Reduced motion turns off the intro spin, bend and the case cover animation.

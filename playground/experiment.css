@@ -17,8 +17,6 @@ button, select, input[type=range] { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
 /* room for the fixed site menu bar (../shared/nav.css) */
 body { padding-top: 82px; }
-/* the page sets type on :root; give the nav the same base the front page has */
-.nav { font-size: 16px; line-height: normal; letter-spacing: normal; }
 main {
   width: min(92%, 1100px); margin: 0 auto;
   padding: clamp(10px, 3vh, 42px) 0 48px;

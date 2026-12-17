@@ -88,6 +88,7 @@ export async function boot(cfg) {
   ring = createRing({
     container, items, theme: cfg.theme, shot, reducedMotion, wheel: cfg.wheel !== false,
     onOpen: async (card, i) => {
+      if (card.id === 'about') return location.assign('about/');
       if (card.id === 'field') return location.assign('playground/');
       openIdx = i;
       document.documentElement.classList.add('is-zoomed');
@@ -112,6 +113,7 @@ export async function boot(cfg) {
     if (i >= 0) { const st = ring.state; st.frozen = false; ring.cards[i] && ringOpen(i); }
   }));
   function ringOpen(i) {
+    if (ring.cards[i].id === 'about') return location.assign('about/');
     if (ring.cards[i].id === 'field') return location.assign('playground/');
     const st = ring.state; const cd = ring.cards[i];
     const d = Math.atan2(Math.sin(cd.base + st.rot), Math.cos(cd.base + st.rot));
@@ -165,7 +167,7 @@ export async function boot(cfg) {
     const ids = [...PROJECTS.map(p => p.id), 'field', 'about'];
     const name = id => (id === 'about' ? 'About' : labelFor(id));
     root.innerHTML = '<p class="full-list">' + ids.map((id, i) =>
-      `<span class="fi"><a href="#${id}" data-id="${id}">${name(id)}</a>${i < ids.length - 1 ? '<i aria-hidden="true">·</i>' : ''}</span>`).join(' ') + '</p>' +
+      `<span class="fi"><a href="${id === 'about' ? 'about/' : '#' + id}" data-id="${id}">${name(id)}</a>${i < ids.length - 1 ? '<i aria-hidden="true">·</i>' : ''}</span>`).join(' ') + '</p>' +
       '<div class="full-peek" aria-hidden="true"><img alt=""></div>';
     document.body.appendChild(root);
     const peek = root.querySelector('.full-peek'), peekImg = peek.querySelector('img');
@@ -177,6 +179,7 @@ export async function boot(cfg) {
       a.addEventListener('pointerenter', () => { peekImg.src = thumb(a.dataset.id); on = true; peek.classList.add('is-on'); root.classList.add('is-hovering'); a.classList.add('is-hot'); });
       a.addEventListener('pointerleave', () => { on = false; peek.classList.remove('is-on'); root.classList.remove('is-hovering'); a.classList.remove('is-hot'); });
       a.addEventListener('click', e => {
+        if (a.dataset.id === 'about') return;
         e.preventDefault();
         const cd = ring.cards.find(c => c.id === a.dataset.id);
         panel.prewarm(a.dataset.id, cd?.canvas).then(() => panel.open(a.dataset.id, { fromCanvas: cd?.canvas }));
@@ -263,14 +266,6 @@ export async function boot(cfg) {
     ring.resume(); ring.state.melt = 0; ring.state.frozen = false;
     document.querySelectorAll('[data-view]').forEach(t => { const cur = t.dataset.view === 'featured'; t.classList.toggle('is-dim', !cur); if (cur) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   });
-  // The About link opens its panel after the intro.
-  if (location.hash === '#about' && !shot) {
-    setTimeout(() => {
-      const index = ring.cards.findIndex(card => card.id === 'about');
-      if (index >= 0) ringOpen(index);
-    }, 2600);
-  }
-
   // warm every project's panel images in idle time after the intro
   if (!shot) {
     const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
